@@ -1,0 +1,7 @@
+[Unit]
+Description=Kiosk server
+
+
+[Service]
+ExecStart=/usr/local/bin/fsline --server
+

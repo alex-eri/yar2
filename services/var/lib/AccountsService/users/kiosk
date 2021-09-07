@@ -1,0 +1,7 @@
+[User]
+Language=ru_RU.UTF-8
+Session=kiosk-session
+XSession=kiosk-session
+Icon=/var/lib/AccountsService/icons/kiosk
+SystemAccount=false
+

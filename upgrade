@@ -1,0 +1,12 @@
+#!/bin/bash -x
+
+cat << EOF | sqlite3 /var/lib/kiosk/fsline/fsline.sqlite
+
+alter table simplepage
+	add style JSON default '{}';
+alter table frame
+	add touchmebutton text default 'Коснитесь экрана';
+alter table videopage
+	add pages json default '[]';
+
+EOF

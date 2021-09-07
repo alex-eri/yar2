@@ -1,0 +1,30 @@
+{
+    "name": "Virtual Keyboard",
+    "description": "Fullscreen on-screen virtual keyboard for touch screen devices",
+    "manifest_version": 2,
+    "version": "0.1.1",
+
+    "background": {
+      "scripts": [
+        "background.js"
+      ]
+    },
+
+    "permissions": [
+      "tabs",
+      "<all_urls>"
+    ],
+    "content_security_policy": "script-src 'self' 'unsafe-eval'; object-src 'self'",
+    "content_scripts": [
+      {
+        "matches": [
+          "<all_urls>"
+        ],
+        "js": [
+          "script.js"
+        ],
+        "run_at": "document_end",
+        "all_frames": true
+      }
+    ]
+  }

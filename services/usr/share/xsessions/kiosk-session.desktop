@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Chrome on Xorg
+Exec=/usr/local/bin/kiosk-session.sh
+TryExec=/usr/local/bin/kiosk-session.sh
+Type=Application
+DesktopNames=Kiosk
+X-GDM-SessionRegisters=true
+
