@@ -77,7 +77,7 @@ if (confirm('Удалить "'+ item.title  +'"?'))
   },
 
   async fetch() {
-        this.allpages = await this.$axios.$get('/api/pages')
+        this.allpages = await this.$axios.$get('/api/contentpages')
       }
   }
 

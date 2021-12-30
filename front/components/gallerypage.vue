@@ -5,7 +5,7 @@
     <v-carousel-item
      v-for="i in content.urls"
 			:key="i.id"
-            :src="i.url"   
+      :src="i.url"   
     >
 
             <template slot="placeholder">

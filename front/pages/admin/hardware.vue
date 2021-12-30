@@ -86,8 +86,9 @@ monitor_rotation:null,
   },
 
   async fetch() {
+        const hid = this.$route.query.hid || this.$store.state.frame.frame.id || 1
      
-        var hardware = await this.$axios.$get('/api/hardware/1')
+        var hardware = await this.$axios.$get('/api/hardware/'+hid)
         if (hardware) this.hardware=hardware
         
       }

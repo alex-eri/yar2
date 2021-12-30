@@ -3,11 +3,11 @@
     
     <v-btn text/>
     
-    <v-btn  @click="goBack" text >
+    <v-btn  @click="$router.go(-1)" text >
       <v-icon>mdi-arrow-left</v-icon>
     </v-btn>
 
-    <v-btn  to="/"  text >
+    <v-btn :to="{path:'/'}" nuxt text v-longpress="reset">
       <v-icon>mdi-home</v-icon>
     </v-btn>
 
@@ -65,6 +65,9 @@ export default {
 
   computed: {
 
+
+
+
 win: function () {
       var main = document.getElementById('main-view');
       return main.children[0]
@@ -86,9 +89,20 @@ win: function () {
 
   },
 
+
+
+
+
   methods: {
 
+    reset() {
+      window.location='/'
+    },
+
     pageup(){
+
+  console.log(this.$router)
+
       if (this.$root.pageupdown)
         this.$root.pageupdown.up()
       else
@@ -100,10 +114,6 @@ win: function () {
       else
         this.win.scrollBy(0,this.win.clientHeight*.90);
       },
-
-    goBack() {
-      window.history.length > 2 ? this.$router.go(-1) : this.$router.push('/')
-    },
 
   },
 

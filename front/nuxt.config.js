@@ -20,7 +20,7 @@ export default {
       { hid: 'description', name: 'description', content: '' }
     ],
     link: [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+      { rel: 'icon', type: 'image/x-icon', href: '/logo.svg' }
     ]
   },
 
@@ -43,6 +43,8 @@ export default {
     { src: '~plugins/ckeditor.js', ssr: false },
     { src: '~plugins/vue-iframes.js', ssr: false },
     {src: '~/plugins/vue-videojs7.js', mode: 'client'},
+    {src: '~/plugins/navigation.js', mode: 'client'},
+    {src: '~/plugins/load.js', mode: 'client'},
     //{ src: '~plugins/vue-image-upload.js', ssr: false },
   ],
 

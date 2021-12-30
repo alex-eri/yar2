@@ -1,6 +1,6 @@
 <template>
-<v-container :style="content.style" class="ma-0 pa-6 simplepagecontainer" fluid >
-<v-row>
+<v-container :style="content.style" class="ma-0 pa-6 fill-height column" id="simplecontainer" fluid >
+<v-row class="align-self-start">
 <v-col>
     <h1 v-if="page.title[0]!=' '" >{{page.title}}</h1>
     <div class="ck-content " v-html=content.richtext />
@@ -52,7 +52,7 @@ width="128" height="128"
 </template>
 
 <style>
-.simplepagecontainer {
+#simplepagecontainer {
  min-height: 100%; 
 }
 </style>

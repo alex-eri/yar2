@@ -1,8 +1,8 @@
 
 <template>
-<v-container :style="content.style" class="ma-0 pa-0 simplepagecontainer" fill-height fluid >
+<v-container :style="content.style" class="ma-0 pa-0 fill-height"  id="videocontainer" fluid >
 <div class="ma-0 pa-0 fill-height" style="position:absolute;width:100%;z-index:200"
-  @mousemove="hidecontrols"
+  @mousemove="unhidecontrols"
   @click="onmouse($event)"
   >
 
@@ -62,12 +62,6 @@ width="128" height="128"
 
 </template>
 
-
-<style>
-.simplepagecontainer {
- min-height: 100%; 
-}
-</style>
 
 
 <script>
@@ -149,9 +143,9 @@ width="128" height="128"
         $event.preventDefault()
         this.player.muted(false)
       }
-        this.hidecontrols()
+        this.unhidecontrols()
     },
-    hidecontrols: function(){
+    unhidecontrols: function(){
     
         let self = this
         var player= this.player
@@ -184,7 +178,7 @@ width="128" height="128"
       //player.muted(true)
 
       player.play()
-      setTimeout(this.hidecontrols,1000)
+      setTimeout(this.unhidecontrols,1000)
     },
     onPlayerEnded:function (player) {
         this.next()

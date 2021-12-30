@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="512.0px"
+   height="512.0px"
+   viewBox="0 0 512.0 512.0"
+   version="1.1"
+   id="SVGRoot"
+   sodipodi:docname="logo.svg"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20, custom)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1044"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="px"
+     showgrid="true"
+     inkscape:zoom="1"
+     inkscape:cx="104.5"
+     inkscape:cy="193.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     inkscape:snap-center="true"
+     inkscape:snap-object-midpoints="true"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:snap-grids="true"
+     inkscape:snap-to-guides="true">
+    <inkscape:grid
+       type="xygrid"
+       id="grid1107"
+       empspacing="16"
+       visible="true" />
+    <sodipodi:guide
+       position="256,-128"
+       orientation="1,0"
+       id="guide61372" />
+    <sodipodi:guide
+       position="736,256"
+       orientation="0,-1"
+       id="guide61374" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1039" />
+  <g
+     inkscape:label="Слой 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:none;stroke:#f57900;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 32,48 c 288,0 432,144 432,432"
+       id="path155105"
+       sodipodi:nodetypes="cc" />
+    <g
+       aria-label="FS"
+       transform="matrix(0.9828213,0,0,1.017479,12,-12)"
+       id="text18976"
+       style="font-size:436.779px;line-height:1.25;font-family:'Source Code Pro';-inkscape-font-specification:'Source Code Pro';text-align:end;text-anchor:end;fill:#800000;stroke-width:1.09195">
+      <path
+         d="M 32.258363,359.52819 H 68.947798 V 231.11516 H 186.87813 V 200.54063 H 68.947798 V 103.5757 H 208.2803 V 73.001157 H 32.258363 Z"
+         id="path154229" />
+      <path
+         d="m 369.45192,364.76953 c 62.89618,0 101.33273,-36.25265 101.33273,-81.67767 0,-42.36756 -27.95386,-62.02261 -63.33295,-76.43632 l -40.18367,-17.47116 c -24.45963,-10.04592 -51.10314,-20.09183 -51.10314,-47.60891 0,-25.76996 22.27573,-41.930783 55.47093,-41.930783 29.70097,0 51.53992,10.482693 70.32142,27.080293 l 19.21827,-23.58606 C 440.21012,82.173515 408.76203,67.759809 372.94616,67.759809 c -54.59738,0 -93.90749,32.321661 -93.90749,75.999561 0,41.93078 33.19521,62.45939 62.02262,73.81564 l 41.05722,17.90794 c 29.2642,12.66659 51.53993,21.40217 51.53993,51.9767 0,26.64352 -23.14929,45.42502 -62.4594,45.42502 -32.75842,0 -62.4594,-14.41371 -83.86157,-35.81588 l -21.83895,25.33318 c 25.76996,25.76996 62.02262,42.36756 103.9534,42.36756 z"
+         id="path154231" />
+    </g>
+    <path
+       d="m 59.303048,457.00773 q 4.545289,0 4.545289,4.70557 0,4.70557 -4.545289,4.70557 -5.647177,0 -9.641521,-4.1352 -3.994344,-4.1352 -3.994344,-9.98151 v -75.28914 q 0,-4.70557 4.545289,-4.70557 4.545288,0 4.545288,4.70557 v 75.28914 q 0,1.8537 1.37736,3.27964 1.37736,1.42593 3.167928,1.42593 z"
+       style="font-size:157.241px;line-height:1.25;font-family:'GOST2304 Type B';-inkscape-font-specification:'GOST2304 Type B';letter-spacing:86.2639px;word-spacing:0px;fill:#a40000;stroke:#800000;stroke-width:2;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path154309" />
+    <path
+       d="m 157.90211,461.7133 q 0,4.70557 -4.54529,4.70557 -4.54529,0 -4.54529,-4.70557 v -56.46686 q 0,-4.70556 4.54529,-4.70556 4.54529,0 4.54529,4.70556 z m -4.54529,-89.40585 q 4.54529,0 4.54529,4.70557 0,4.70557 -4.54529,4.70557 -4.54529,0 -4.54529,-4.70557 0,-4.70557 4.54529,-4.70557 z"
+       style="font-size:157.241px;line-height:1.25;font-family:'GOST2304 Type B';-inkscape-font-specification:'GOST2304 Type B';letter-spacing:86.2639px;word-spacing:0px;fill:#a40000;stroke:#800000;stroke-width:2;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path154311" />
+    <path
+       d="m 283.22744,461.7133 v -42.35014 q 0,-3.99261 -2.61698,-6.70187 -2.89246,-2.70927 -6.4736,-2.70927 h -18.18115 v 51.76128 q 0,4.70557 -4.54528,4.70557 -4.5453,0 -4.5453,-4.70557 v -56.46686 q 0,-4.70556 4.5453,-4.70556 h 22.72643 q 7.57548,0 12.80946,5.56113 5.37169,5.41853 5.37169,13.26115 v 42.35014 q 0,4.70557 -4.54528,4.70557 -4.54529,0 -4.54529,-4.70557 z"
+       style="font-size:157.241px;line-height:1.25;font-family:'GOST2304 Type B';-inkscape-font-specification:'GOST2304 Type B';letter-spacing:86.2639px;word-spacing:0px;fill:#a40000;stroke:#800000;stroke-width:2;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path154313" />
+    <path
+       d="m 386.37167,447.59658 q 0,3.99261 2.61698,6.70188 2.61699,2.70927 6.4736,2.70927 5.64717,0 11.29434,0 5.64719,0 11.43209,0 4.5453,0 4.5453,4.70557 0,4.70557 -4.5453,4.70557 -5.7849,0 -11.43209,0 -5.64717,0 -11.29434,0 -7.43775,0 -12.80946,-5.56113 -5.37169,-5.56113 -5.37169,-13.26116 0,-5.84631 0,-11.69262 0,-5.84632 0,-11.83522 0,-9.83893 6.61132,-16.68339 6.74907,-6.84447 16.11511,-6.84447 9.22832,0 16.11512,6.84447 6.61133,6.84446 6.61133,16.68339 v 9.41114 q 0,4.70556 -4.5453,4.70556 h -31.81701 q 0,2.42409 0,4.84817 0,2.28149 0,4.56297 z m 0,-18.82228 h 27.27173 q 0,-1.14075 0,-2.28149 0,-1.14074 0,-2.42407 0,-5.84633 -3.99434,-9.98152 -3.99435,-4.1352 -9.64153,-4.1352 -5.64717,0 -9.64151,4.1352 -3.99435,4.13519 -3.99435,9.98152 0,1.28333 0,2.42407 0,1.14074 0,2.28149 z"
+       style="font-size:157.241px;line-height:1.25;font-family:'GOST2304 Type B';-inkscape-font-specification:'GOST2304 Type B';letter-spacing:86.2639px;word-spacing:0px;fill:#a40000;stroke:#800000;stroke-width:2;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path154315" />
+  </g>
+</svg>

@@ -1,5 +1,6 @@
 <template>
   <v-app dark>
+    <v-main  id="main-view" class="error">
     <h1 v-if="error.statusCode === 404">
       {{ pageNotFound }}
     </h1>
@@ -9,6 +10,7 @@
     <NuxtLink to="/">
       Home page
     </NuxtLink>
+    </v-main>
   </v-app>
 </template>
 

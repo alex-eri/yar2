@@ -4,7 +4,7 @@ export const state = () => ({
         layout: 'panel_on_bottom',
         theme: 'light',
         colors: {},
-        page_home:1
+        page_home: null
         }
   })
 
