@@ -20,7 +20,9 @@ import shlex
 routes = web.RouteTableDef()
 SECRET = secrets.token_hex(21)
 
-
+import codecs
+import subprocess
+import uuid
 
 # import gi
 # gi.require_version('Gst', '1.0')
@@ -34,12 +36,274 @@ def adapt_list(data):
 def convert_list(data):
     return json.loads(data)
 
+
+
+
+def exec_acquiring(ammount):
+    SBERPATH = os.environ.get('SBERPATH', '/opt/sberbank/')
+    SBERFRAC = int(os.environ.get('SBERFRAC', '100'))
+    
+    cwd = os.getcwd()
+    os.chdir(SBERPATH)
+
+    try:
+        try:
+            os.remove('e')
+            os.remove('p')
+        except FileNotFoundError:
+            pass
+
+        pilot = subprocess.run(
+            ['./sb_pilot', '1', str(int(ammount*SBERFRAC))],
+            capture_output=True,
+            encoding='koi8-r',
+            check=True
+        )
+
+    except Exception as err:
+        status_text = str(err)
+        return {'status_text': status_text, 'status': '-1'}
+
+    try:
+        e = codecs.open('e', encoding='koi8-r').read().splitlines()
+    except Exception as err:
+        return {'status_text': 'Нет ответа от терминала', 'status': '-2'}
+
+    try:
+        p = codecs.open('p', encoding='koi8-r').read()
+    except:
+        p = 'Нет чека'
+
+    os.chdir(cwd)
+
+    status, status_text = e[0].strip().split(',', maxsplit=1)
+
+    if status == '2000':
+        p = 'Отмененно клиентом'
+
+    try:
+        date = datetime.datetime.strptime(e[8].strip(), '%Y%m%d%H%M%S')
+    except ValueError:
+        date = datetime.datetime.now()
+
+    dates = date.isoformat('T')
+
+    ans = {
+        'type': 'electronicaly',
+        'answer' : e,
+        'message': p,
+        'status': status,
+        'status_text': status_text,
+        'card': e[1].strip(),
+        'auth': e[3].strip(),
+        'checkt': e[4].strip(),
+        'terminal': e[7].strip(),
+        'timet': dates,
+        'link': e[9].strip(),
+        'hash': e[10].strip(),
+        'merchant': e[13].strip()
+    }
+
+    if status == '0':
+        ans['ammount'] = ammount
+    else:
+        ans['ammount'] = 0
+
+    return ans
+
+
+@routes.post('/api/shift/open')
+async def shiftclose(request):
+    data = {
+        "uuid": str(uuid.uuid4()),
+        "request": [
+            {
+            "type": "openShift",
+            "electronically": True
+            }
+        ]
+    }
+    try:
+        async with aiohttp.ClientSession('http://localhost:16732/') as session:
+            async with session.post('/api/v2/requests', json=data) as resp:
+                task = await resp.json()
+    except aiohttp.client_exceptions.ClientConnectorError as e:
+        task = {
+            "error": {
+                "code": -1,
+                "description": "Ошибка"
+            }
+        }
+    return web.json_response(task)
+
+
+
+@routes.post('/api/shift/close')
+async def shiftclose(request):
+    data = {
+        "uuid": str(uuid.uuid4()),
+        "request": [
+            {
+            "type": "closeShift",
+            "electronically": True
+            }
+        ]
+    }
+    try:
+        async with aiohttp.ClientSession('http://localhost:16732/') as session:
+            async with session.post('/api/v2/requests', json=data) as resp:
+                task = await resp.json()
+    except aiohttp.client_exceptions.ClientConnectorError as e:
+        task = {
+            "error": {
+                "code": -1,
+                "description": "Ошибка"
+            }
+        }
+    return web.json_response(task)
+
+
+
+@routes.post('/api/receipt/order')
+async def receiptorder(request):
+    order = await  request.json()
+
+    preItems = [
+            {
+                'type':'text',
+                'text': str(e['count']) + ' * ' +e['title'] + '/'.join([' '] + e.get('option',[])),
+                'wrap': 'chars',
+                'alignment': 'left'
+            } for e in order['goods']
+        ]
+    preItems.insert(0,
+            {
+                'type':'text',
+                'text': f'Заказ № {order.get("id")}',
+                "alignment": "center"
+            }
+        )
+
+    data = {
+        "uuid": str(uuid.uuid4()),
+        "request":  
+            [{
+                "type": "nonFiscal",
+                "items": preItems
+            }]
+    }
+    try:
+        async with aiohttp.ClientSession('http://localhost:16732/') as session:
+            async with session.post('/api/v2/requests', json=data) as resp:
+                task = await resp.json()
+    except aiohttp.client_exceptions.ClientConnectorError as e:
+        task = {
+            "error": {
+                "code": -1,
+                "description": "Ошибка"
+            }
+        }
+    return web.json_response(task)
+    
+
+
+@routes.post('/api/receipt/sell')
+async def receiptsell(request):
+    order = await  request.json()
+
+    def paymentObject(e):
+        if e['good_type'] in ['weight', 'piece']: return 'commodity'
+        if e['good_type'] in ['service']: return 'service'
+        return ''
+
+    def is_piece(e):
+        return e['good_type'] in ['service', 'piece']
+
+    items = [
+        {
+            'tax': {'type': 'none'},
+            'type':'position',
+            'name': e['title'],
+            "quantity": e['count'],
+            "amount": e['count']*e['price'],
+            'price': e['price'],
+            'piece': is_piece(e)
+        } for e in order['goods']
+    ]
+
+    def ptype(text):
+        d={
+            "cash":0,
+            "electronicaly":1,
+            "prepaid":2,
+            "credit":3,
+            "credir":3
+        }
+        return str(d.get(text,4))
+        
+
+    payments = [
+        {
+            'type': ptype(p['type']),
+            'sum': p['ammount']
+        } for p in order['payments'] if p['ammount']
+    ]
+
+    receipt = {
+        'type': 'sell',
+        'items': items,
+        'payments': payments
+    }
+    id =  str(uuid.uuid4())
+    data = {
+        "uuid": id,
+        "request": [receipt] 
+    }
+    results=[]
+    try:
+        async with aiohttp.ClientSession('http://localhost:16732/') as session:
+            async with session.post('/api/v2/requests', json=data) as resp:
+                task = await resp.json()
+    except aiohttp.client_exceptions.ClientConnectorError as e:
+        task = {
+            "error": {
+                "code": -1,
+                "description": "Ошибка"
+            }
+        }
+    return web.json_response(task)
+
+
+
+
+@routes.get('/api/receipt/status/{id}')
+async def receiptsell(request):
+    id = request.match_info.get('id')
+    async with aiohttp.ClientSession('http://localhost:16732/') as session:
+        async with session.get('/api/v2/requests/'+id) as resp:
+            return web.json_response( await resp.json())
+
+
+@routes.post('/api/acquiring')
+async def acquiring(request):
+    req = await  request.json()
+    logging.debug(req)
+    loop = asyncio.get_running_loop()
+    res = await loop.run_in_executor(None, exec_acquiring, req['ammount'])
+    # TODO update order on db
+    return web.json_response(res)
+
+
 @routes.post('/api/hardware/serial')
 async def hardware(request):
     data = await request.json()
     hid = await request.app.queries.hardware_insert(request.app.db, **data)
+    logging.info(hid)
     if not hid:
         hid = await request.app.queries.hardware_serial(request.app.db, **data)
+        logging.info(hid)
+    frame = await request.app.queries.frame_insert(request.app.db, id=hid)
+    logging.info(frame)
     asyncio.create_task(request.app.db.commit())
     return web.json_response(hid)
 
@@ -233,18 +497,51 @@ async def update(request):
     if query+'_upsert' in request.app.queries.available_queries:
         resp = await getattr(request.app.queries, query+'_upsert')(request.app.db, **data)
         asyncio.create_task(request.app.db.commit())
+        if type(resp) == sqlite3.Row:
+            resp = dict(resp)
+        return web.json_response(resp)
+    elif {query+'_update', query+'_insert'}.issubset({*request.app.queries.available_queries}):
+        pk = await getattr(request.app.queries, query+'_insert')(request.app.db, **data)
+        if pk:
+            data['id'] = pk
+        resp = await getattr(request.app.queries, query+'_update')(request.app.db, **data)
+        asyncio.create_task(request.app.db.commit())
+        if type(resp) == sqlite3.Row:
+            resp = dict(resp)
         return web.json_response(resp)
     else:
         raise web.HTTPBadRequest(text=query)
 
 
 
+@routes.post('/api/{query}s')
+async def update(request):
+    query = request.match_info['query']
+    datas = await request.json()
+
+    if type(datas) != list:
+        raise web.HTTPBadRequest(text=query)
+
+    if query+'_upsert' in request.app.queries.available_queries:
+        resps = []
+        for data in datas:
+            resp = await getattr(request.app.queries, query+'_upsert')(request.app.db, **data)
+            asyncio.create_task(request.app.db.commit())
+            if type(resp) == sqlite3.Row:
+                resp = dict(resp)
+            resps.append(resp)
+        return web.json_response(resps)
+    else:
+        raise web.HTTPBadRequest(text=query)
+
+
 @routes.get('/api/{query}s')
 async def query_list(request):
     query = request.match_info['query']
-    query+='_list'
+    query += '_list'
+    data = dict(request.query)
     if query in request.app.queries.available_queries:
-        resp = await getattr(request.app.queries, query)(request.app.db)
+        resp = await getattr(request.app.queries, query)(request.app.db, **data)
         return web.json_response([dict(r) for r in resp])
     else:
         raise web.HTTPBadRequest(text=query)
@@ -276,7 +573,10 @@ async def query_one(request):
         resp = await getattr(request.app.queries, query)(request.app.db, **data)
         if resp is None:
             raise web.HTTPNotFound()
-        return web.json_response(dict(resp))
+        if type(resp) == list:
+            return web.json_response([dict(l) for l in resp])
+        else:
+            return web.json_response(dict(resp))
     else:
         raise web.HTTPBadRequest(text=query)
 

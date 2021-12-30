@@ -1,0 +1,3461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+		xmlns:soap12bind="http://schemas.xmlsoap.org/wsdl/soap12/"
+		xmlns:soapbind="http://schemas.xmlsoap.org/wsdl/soap/"
+		xmlns:tns="http://www.1c.ru/CustomerOrders/Exchange"
+		xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"
+		xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+		xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+		xmlns:xsd1="http://v8.1c.ru/8.1/data/core"
+		xmlns:xsd2="http://v8.1c.ru/8.1/data/enterprise"
+		xmlns:xsd3="http://v8.1c.ru/8.3/data/ext"
+		xmlns:xsd4="http://www.1c.ru/CustomerOrders/Exchange"
+		name="CustomerOrdersExchange"
+		targetNamespace="http://www.1c.ru/CustomerOrders/Exchange">
+	<types>
+		<xs:schema xmlns:ns1="http://v8.1c.ru/8.1/data/core"
+				xmlns:tns="http://v8.1c.ru/8.3/data/ext"
+				xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				targetNamespace="http://v8.1c.ru/8.3/data/ext"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+			<xs:simpleType name="AdministrationActionOnResourceConsumptionLimitExcess">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="None"/>
+					<xs:enumeration value="SetThreadLowPriority"/>
+					<xs:enumeration value="InterruptCurrentServerCall"/>
+					<xs:enumeration value="TerminateSession"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationAssignmentRuleType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Assign"/>
+					<xs:enumeration value="DontAssign"/>
+					<xs:enumeration value="Auto"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationConnectionSecurityLevel">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Unsecure"/>
+					<xs:enumeration value="SecureOnConnect"/>
+					<xs:enumeration value="Secure"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationInfoBaseDeletionMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="DeleteDatabase"/>
+					<xs:enumeration value="ClearDatabase"/>
+					<xs:enumeration value="DontPerformActionsWithDatabase"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationProcessChoicePriority">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="ByPerformance"/>
+					<xs:enumeration value="ByMemory"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationResourceConsumptionCounterFilterType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="AllSelected"/>
+					<xs:enumeration value="AllButSelected"/>
+					<xs:enumeration value="All"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationResourceConsumptionCounterGroupType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Users"/>
+					<xs:enumeration value="DataSeparation"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationTest">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="NotUsed"/>
+					<xs:enumeration value="Used"/>
+					<xs:enumeration value="Backup"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AdministrationWorkProcessStatus">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="NotUsed"/>
+					<xs:enumeration value="Used"/>
+					<xs:enumeration value="Reserve"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DeliverableNotificationSendErrorType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="AuthenticationDataError"/>
+					<xs:enumeration value="NotificationBodyError"/>
+					<xs:enumeration value="NotificationsLimitExceeded"/>
+					<xs:enumeration value="DeliverableNotificationSubscriberIDError"/>
+					<xs:enumeration value="PushServiceProviderConnectionError"/>
+					<xs:enumeration value="PushServiceProviderError"/>
+					<xs:enumeration value="UnknownError"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="DeliverableNotificationSubscriberID">
+				<xs:sequence>
+					<xs:element name="subscriberType"
+							type="tns:DeliverableNotificationSubscriberType"/>
+					<xs:element name="deviceID"
+							type="xs:string"/>
+					<xs:element name="applicationID"
+							type="xs:string"/>
+					<xs:element name="databaseID"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="DeliverableNotificationSubscriberType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="APNS"/>
+					<xs:enumeration value="GCM"/>
+					<xs:enumeration value="WNS"/>
+					<xs:enumeration value="FCM"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="GeographicCoordinates">
+				<xs:attribute name="latitude"
+						type="xs:double"
+						use="required"/>
+				<xs:attribute name="longitude"
+						type="xs:double"
+						use="required"/>
+				<xs:attribute name="altitude"
+						type="xs:double"
+						default="0"/>
+			</xs:complexType>
+			<xs:complexType name="InAppPurchaseReceipt">
+				<xs:sequence>
+					<xs:element name="service"
+							type="tns:InAppPurchaseService"
+							minOccurs="0"/>
+					<xs:element name="data"
+							type="xs:base64Binary"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="InAppPurchaseService">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="GooglePlayInAppBilling"/>
+					<xs:enumeration value="AppleInAppPurchase"/>
+					<xs:enumeration value="WindowsInAppPurchase"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="LocationData">
+				<xs:sequence>
+					<xs:element name="coordinates"
+							type="tns:GeographicCoordinates"/>
+					<xs:element name="heading"
+							type="xs:double"/>
+					<xs:element name="speed"
+							type="xs:double"/>
+					<xs:element name="horizontalAccuracy"
+							type="xs:double"/>
+					<xs:element name="verticalAccurcy"
+							type="xs:double"/>
+				</xs:sequence>
+				<xs:attribute name="date"
+						type="xs:dateTime"/>
+			</xs:complexType>
+			<xs:simpleType name="SoundAlert">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="None"/>
+					<xs:enumeration value="Default"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:schema>
+		<xs:schema xmlns:ns1="http://v8.1c.ru/8.1/data/core"
+				xmlns:tns="http://v8.1c.ru/8.1/data/enterprise"
+				xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				targetNamespace="http://v8.1c.ru/8.1/data/enterprise"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+			<xs:simpleType name="AccountType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Active"/>
+					<xs:enumeration value="Passive"/>
+					<xs:enumeration value="ActivePassive"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AccountingRecordType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Debit"/>
+					<xs:enumeration value="Credit"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AccumulationRecordType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Receipt"/>
+					<xs:enumeration value="Expense"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AccumulationRegisterAggregatePeriodicity">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Nonperiodical"/>
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="Day"/>
+					<xs:enumeration value="Month"/>
+					<xs:enumeration value="Quarter"/>
+					<xs:enumeration value="HalfYear"/>
+					<xs:enumeration value="Year"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AccumulationRegisterAggregateUse">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="Always"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Aggregate">
+				<xs:sequence>
+					<xs:element name="use"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="periodicity"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="beginOfPeriod"
+							type="xs:dateTime"
+							minOccurs="0"/>
+					<xs:element name="endOfPeriod"
+							type="xs:dateTime"
+							minOccurs="0"/>
+					<xs:element name="size"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="dimension"
+							type="xs:string"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="AggregateList">
+				<xs:sequence>
+					<xs:element name="buildDate"
+							type="xs:dateTime"
+							minOccurs="0"/>
+					<xs:element name="sizeLimit"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="size"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="effect"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="aggregate"
+							type="tns:Aggregate"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="AnyRef">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AutoShowStateMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="DontShow"/>
+					<xs:enumeration value="Show"/>
+					<xs:enumeration value="ShowOnComposition"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AutoTimeMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="DontUse"/>
+					<xs:enumeration value="Last"/>
+					<xs:enumeration value="First"/>
+					<xs:enumeration value="CurrentOrLast"/>
+					<xs:enumeration value="CurrentOrFirst"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Bound">
+				<xs:sequence>
+					<xs:element name="value"
+							nillable="true"/>
+					<xs:element name="kind"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ClientApplicationBaseFontVariant">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Normal"/>
+					<xs:enumeration value="Large"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="ClientApplicationFormScaleVariant">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="Normal"/>
+					<xs:enumeration value="Compact"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="ClientApplicationInterfaceVariant">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Version8_2"/>
+					<xs:enumeration value="Taxi"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="ClientConnectionSpeed">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Normal"/>
+					<xs:enumeration value="Low"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="ComparisonType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Equal"/>
+					<xs:enumeration value="NotEqual"/>
+					<xs:enumeration value="Less"/>
+					<xs:enumeration value="LessOrEqual"/>
+					<xs:enumeration value="Greater"/>
+					<xs:enumeration value="GreaterOrEqual"/>
+					<xs:enumeration value="Interval"/>
+					<xs:enumeration value="IntervalIncludingBounds"/>
+					<xs:enumeration value="IntervalIncludingLowerBound"/>
+					<xs:enumeration value="IntervalIncludingUpperBound"/>
+					<xs:enumeration value="Contains"/>
+					<xs:enumeration value="InList"/>
+					<xs:enumeration value="InListByHierarchy"/>
+					<xs:enumeration value="NotInList"/>
+					<xs:enumeration value="NotInListByHierarchy"/>
+					<xs:enumeration value="InHierarchy"/>
+					<xs:enumeration value="NotInHierarchy"/>
+					<xs:enumeration value="NotContains"/>
+					<xs:enumeration value="BeginsWith"/>
+					<xs:enumeration value="NotBeginsWith"/>
+					<xs:enumeration value="Like"/>
+					<xs:enumeration value="NotLike"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DataChangeType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Create"/>
+					<xs:enumeration value="Update"/>
+					<xs:enumeration value="Delete"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DataLineChangeType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Add"/>
+					<xs:enumeration value="Update"/>
+					<xs:enumeration value="Delete"/>
+					<xs:enumeration value="Move"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DocumentPostingMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Regular"/>
+					<xs:enumeration value="RealTime"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DocumentWriteMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Write"/>
+					<xs:enumeration value="Posting"/>
+					<xs:enumeration value="UndoPosting"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Filter">
+				<xs:sequence>
+					<xs:element name="FilterItem"
+							type="tns:FilterItem"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="FilterItem">
+				<xs:sequence>
+					<xs:element name="Name"
+							type="xs:NCName"/>
+					<xs:element name="Usage"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="ComparisonType"
+							type="tns:ComparisonType"
+							minOccurs="0"/>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="ValueFrom"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="ValueTo"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="FoldersAndItemsUse">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Items"/>
+					<xs:enumeration value="Folders"/>
+					<xs:enumeration value="FoldersAndItems"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="JobSchedule">
+				<xs:sequence>
+					<xs:element name="WeekDays"
+							type="tns:JobScheduleWeekDays"/>
+					<xs:element name="Months"
+							type="tns:JobScheduleMonths"/>
+					<xs:element name="DetailedDailySchedules"
+							type="tns:JobSchedule"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="BeginDate"
+						type="xs:date"/>
+				<xs:attribute name="EndDate"
+						type="xs:date"/>
+				<xs:attribute name="BeginTime"
+						type="xs:time"/>
+				<xs:attribute name="EndTime"
+						type="xs:time"/>
+				<xs:attribute name="CompletionTime"
+						type="xs:time"/>
+				<xs:attribute name="CompletionInterval"
+						type="xs:decimal"/>
+				<xs:attribute name="RepeatPeriodInDay"
+						type="xs:decimal"/>
+				<xs:attribute name="RepeatPause"
+						type="xs:decimal"/>
+				<xs:attribute name="WeekDayInMonth"
+						type="xs:decimal"/>
+				<xs:attribute name="DayInMonth"
+						type="xs:decimal"/>
+				<xs:attribute name="WeeksPeriod"
+						type="xs:decimal"/>
+				<xs:attribute name="DaysRepeatPeriod"
+						type="xs:decimal"/>
+			</xs:complexType>
+			<xs:simpleType name="JobScheduleMonths">
+				<xs:list itemType="xs:decimal"/>
+			</xs:simpleType>
+			<xs:simpleType name="JobScheduleWeekDays">
+				<xs:list itemType="xs:decimal"/>
+			</xs:simpleType>
+			<xs:simpleType name="LinkedValueChangeMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Clear"/>
+					<xs:enumeration value="DontChange"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="MessageStatus">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="WithoutStatus"/>
+					<xs:enumeration value="Ordinary"/>
+					<xs:enumeration value="Information"/>
+					<xs:enumeration value="Attention"/>
+					<xs:enumeration value="Important"/>
+					<xs:enumeration value="VeryImportant"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="ModalityUseMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Use"/>
+					<xs:enumeration value="UseWithWarnings"/>
+					<xs:enumeration value="DontUse"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="ObjectDeletion">
+				<xs:sequence>
+					<xs:element name="Ref"
+							type="tns:AnyRef"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="PointOfTime">
+				<xs:sequence>
+					<xs:element name="date"
+							type="xs:dateTime"/>
+					<xs:element name="reference"
+							type="tns:AnyRef"
+							nillable="true"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="PointOfTimeWithPeriodAdjustment">
+				<xs:sequence>
+					<xs:element name="date"
+							type="xs:dateTime"/>
+					<xs:element name="dateAdjustment"
+							type="xs:decimal"/>
+					<xs:element name="reference"
+							type="tns:AnyRef"
+							nillable="true"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="PostingModeUse">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Regular"/>
+					<xs:enumeration value="RealTime"/>
+					<xs:enumeration value="Ask"/>
+					<xs:enumeration value="Auto"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="PredefinedDataUpdate">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="AutoUpdate"/>
+					<xs:enumeration value="DontAutoUpdate"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="ReportResultViewMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="Default"/>
+					<xs:enumeration value="Compact"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="RequiredDataRelevance">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="Relevant"/>
+					<xs:enumeration value="Any"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="ResultCompositionMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="Background"/>
+					<xs:enumeration value="Directly"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="TransactionsIsolationLevel">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="ReadUncommitted"/>
+					<xs:enumeration value="ReadCommitted"/>
+					<xs:enumeration value="RepeatableRead"/>
+					<xs:enumeration value="Serializable"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="UpdateOnDataChange">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Auto"/>
+					<xs:enumeration value="DontUpdate"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="UserMessage">
+				<xs:sequence>
+					<xs:element name="Text"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Ref"
+							type="tns:AnyRef"
+							nillable="true"/>
+					<xs:element name="pic"
+							minOccurs="0"/>
+					<xs:element name="details"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="MessageMarker"
+						type="xs:decimal"/>
+				<xs:attribute name="DataPath"
+						type="xs:string"/>
+				<xs:attribute name="FormAttributePath"
+						type="xs:string"/>
+				<xs:attribute name="FormID"
+						type="ns1:UUID"/>
+				<xs:attribute name="notification"
+						type="xs:boolean"/>
+				<xs:attribute name="caption"
+						type="xs:string"/>
+				<xs:attribute name="url"
+						type="xs:string"/>
+				<xs:attribute name="tag"
+						type="xs:string"/>
+			</xs:complexType>
+			<xs:complexType name="UserMessages">
+				<xs:sequence>
+					<xs:element name="message"
+							type="tns:UserMessage"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+		</xs:schema>
+		<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				xmlns:xs1="http://v8.1c.ru/8.3/data/ext"
+				xmlns:xs2="http://v8.1c.ru/8.1/data/enterprise"
+				xmlns:xs3="http://www.1c.ru/CustomerOrders/Exchange"
+				xmlns:xs4="http://v8.1c.ru/8.1/data/core"
+				targetNamespace="http://www.1c.ru/CustomerOrders/Exchange"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:import namespace="http://v8.1c.ru/8.1/data/enterprise"/>
+			<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+			<xs:import namespace="http://v8.1c.ru/8.3/data/ext"/>
+			<xs:complexType name="CatalogObject.Валюты">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Code"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ВидыКонтактнойИнформации">
+				<xs:sequence>
+					<xs:element name="IsFolder"
+							type="xs:boolean"/>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Parent"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Тип"
+							type="tns:EnumRef.ТипыКонтактнойИнформации"/>
+					<xs:element name="РеквизитДопУпорядочивания"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="РедактированиеТолькоВДиалоге"
+							type="xs:boolean"/>
+					<xs:element name="МожноИзменятьСпособРедактирования"
+							type="xs:boolean"/>
+					<xs:element name="АдресТолькоРоссийский"
+							type="xs:boolean"/>
+					<xs:element name="ВключатьСтрануВПредставление"
+							type="xs:boolean"/>
+					<xs:element name="ОбязательноеЗаполнение"
+							type="xs:boolean"/>
+					<xs:element name="ПроверятьКорректность"
+							type="xs:boolean"/>
+					<xs:element name="СкрыватьНеактуальныеАдреса"
+							type="xs:boolean"/>
+					<xs:element name="Подсказка"
+							type="xs:string"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="РазрешитьВводНесколькихЗначений"
+							type="xs:boolean"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="ЗапрещатьВводНекорректного"
+							type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ВидыНоменклатуры">
+				<xs:sequence>
+					<xs:element name="IsFolder"
+							type="xs:boolean"/>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Parent"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ВидыЦен">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="ВалютаЦены"
+							type="xs:string"/>
+					<xs:element name="ЦенаВключаетНДС"
+							type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ДоговорыКлиентов">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКодДоговора"
+							type="xs:string"/>
+					<xs:element name="ERPКодСоглашения"
+							type="xs:string"/>
+					<xs:element name="ВалютаВзаиморасчетов"
+							type="xs:string"/>
+					<xs:element name="ВидЦены"
+							type="xs:string"/>
+					<xs:element name="Дата"
+							type="xs:dateTime"/>
+					<xs:element name="Действует"
+							type="xs:boolean"/>
+					<xs:element name="Клиент"
+							type="xs:string"/>
+					<xs:element name="Комиссия"
+							type="xs:boolean"/>
+					<xs:element name="Контрагент"
+							type="xs:string"/>
+					<xs:element name="Номер"
+							type="xs:string"/>
+					<xs:element name="Организация"
+							type="xs:string"/>
+					<xs:element name="Пояснение"
+							type="xs:string"/>
+					<xs:element name="Склад"
+							type="xs:string"/>
+					<xs:element name="УникальныйКлюч"
+							type="xs:string"/>
+					<xs:element name="Типовое"
+							type="xs:boolean"/>
+					<xs:element name="ЕстьУточнениеЦен"
+							type="xs:boolean"/>
+					<xs:element name="ИспользуютсяДоговорыКонтрагентов"
+							type="xs:boolean"/>
+					<xs:element name="ФормаОплаты"
+							type="tns:EnumRef.ФормыОплаты"
+							nillable="true"/>
+					<xs:element name="РасчетыПоДоговору"
+							type="xs:boolean"/>
+					<xs:element name="СуммаДолгаПоДоговору"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ДополнительныеРеквизитыИСведения">
+				<xs:sequence>
+					<xs:element name="Ref"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Виден"
+							type="xs:boolean"/>
+					<xs:element name="ВладелецДополнительныхЗначений"/>
+					<xs:element name="ДополнительныеЗначенияИспользуются"
+							type="xs:boolean"/>
+					<xs:element name="ДополнительныеЗначенияСВесом"
+							type="xs:boolean"/>
+					<xs:element name="Доступен"
+							type="xs:boolean"/>
+					<xs:element name="Заголовок"
+							type="xs:string"/>
+					<xs:element name="ЗаголовокФормыВыбораЗначения"
+							type="xs:string"/>
+					<xs:element name="ЗаголовокФормыЗначения"
+							type="xs:string"/>
+					<xs:element name="ЗаполнятьОбязательно"
+							type="xs:boolean"/>
+					<xs:element name="МногострочноеПолеВвода"
+							type="xs:decimal"/>
+					<xs:element name="НаборСвойств"/>
+					<xs:element name="ТипЗначения"
+							type="tns:EnumRef.ТипыЗначенийДополнительныхРеквизитов"/>
+					<xs:element name="ФорматСвойства"
+							type="xs:string"/>
+					<xs:element name="ЭтоДополнительноеСведение"
+							type="xs:boolean"/>
+					<xs:element name="ЗависимостиДополнительныхРеквизитов"
+							type="tns:CatalogTabularSectionRow.ДополнительныеРеквизитыИСведения.ЗависимостиДополнительныхРеквизитов"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ЕдиницыИзмерения">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Code"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="МеждународноеСокращение"
+							type="xs:string"
+							nillable="true"/>
+					<xs:element name="НаименованиеПолное"
+							type="xs:string"
+							nillable="true"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ЗначенияСвойствОбъектов">
+				<xs:sequence>
+					<xs:element name="IsFolder"
+							type="xs:boolean"/>
+					<xs:element name="Ref"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Owner"
+							type="xs:string"
+							nillable="true"/>
+					<xs:element name="Parent"
+							type="xs:string"
+							nillable="true"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Вес"
+							type="xs:decimal"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ЗначенияСвойствОбъектовИерархия">
+				<xs:sequence>
+					<xs:element name="Ref"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Owner"
+							type="xs:string"
+							nillable="true"/>
+					<xs:element name="Parent"
+							type="xs:string"
+							nillable="true"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Вес"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.Клиенты">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Parent"
+							type="xs:string"/>
+					<xs:element name="Code"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="ВидЦены"
+							type="xs:string"/>
+					<xs:element name="ВремяДоставкиПо"
+							type="xs:dateTime"/>
+					<xs:element name="ВремяДоставкиС"
+							type="xs:dateTime"/>
+					<xs:element name="ДополнительнаяИнформацияПоДоставке"
+							type="xs:string"/>
+					<xs:element name="ОтгрузкаЗапрещена"
+							type="xs:boolean"/>
+					<xs:element name="ПричинаДобавленияВСтопЛист"
+							type="xs:string"/>
+					<xs:element name="Самовывоз"
+							type="xs:boolean"/>
+					<xs:element name="Склад"
+							type="xs:string"/>
+					<xs:element name="СтрокаПоиска"
+							type="xs:string"/>
+					<xs:element name="ФормаОплаты"
+							type="tns:EnumRef.ФормыОплаты"/>
+					<xs:element name="ДополнительнаяИнформация"
+							type="xs4:ValueStorage"/>
+					<xs:element name="КонтактнаяИнформация"
+							type="tns:CatalogTabularSectionRow.Клиенты.КонтактнаяИнформация"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="ДополнительныеРеквизиты"
+							type="tns:CatalogTabularSectionRow.Клиенты.ДополнительныеРеквизиты"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.КонтактныеЛицаКлиентов">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Owner"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="ДатаРождения"
+							type="xs:dateTime"/>
+					<xs:element name="ДолжностьПоВизитке"
+							type="xs:string"/>
+					<xs:element name="Комментарий"
+							type="xs:string"/>
+					<xs:element name="КонтактнаяИнформация"
+							type="tns:CatalogTabularSectionRow.КонтактныеЛицаКлиентов.КонтактнаяИнформация"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.Контрагенты">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="ИНН"
+							type="xs:string"/>
+					<xs:element name="ИННКПП"
+							type="xs:string"/>
+					<xs:element name="Клиент"
+							type="xs:string"/>
+					<xs:element name="КПП"
+							type="xs:string"/>
+					<xs:element name="НаименованиеПолное"
+							type="xs:string"/>
+					<xs:element name="ПредставлениеКонтрагента"
+							type="xs:string"/>
+					<xs:element name="ЮрФизЛицо"
+							type="tns:EnumRef.ЮрФизЛицо"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.Номенклатура">
+				<xs:sequence>
+					<xs:element name="IsFolder"
+							type="xs:boolean"/>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Parent"
+							type="xs:string"/>
+					<xs:element name="Code"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКодНоменклатура"
+							type="xs:string"/>
+					<xs:element name="ERPКодХарактеристика"
+							type="xs:string"/>
+					<xs:element name="Артикул"
+							type="xs:string"/>
+					<xs:element name="ВесЕдиницаИзмерения"
+							type="xs:string"/>
+					<xs:element name="ВесЗнаменатель"
+							type="xs:decimal"/>
+					<xs:element name="ВесИспользовать"
+							type="xs:boolean"/>
+					<xs:element name="ВесМожноУказыватьВДокументах"
+							type="xs:boolean"/>
+					<xs:element name="ВесЧислитель"
+							type="xs:decimal"/>
+					<xs:element name="ВидНоменклатуры"
+							type="xs:string"/>
+					<xs:element name="ЕдиницаЗаказа"
+							type="xs:string"/>
+					<xs:element name="ЕдиницаИзмерения"
+							type="xs:string"/>
+					<xs:element name="НаименованиеПолное"
+							type="xs:string"/>
+					<xs:element name="Описание"
+							type="xs:string"/>
+					<xs:element name="СтавкаНДСЧислом"
+							type="xs:decimal"/>
+					<xs:element name="СтрокаПоиска"
+							type="xs:string"/>
+					<xs:element name="Услуга"
+							type="xs:boolean"/>
+					<xs:element name="ФайлКартинки"
+							type="xs:string"/>
+					<xs:element name="ЦеноваяГруппа"
+							type="xs:string"/>
+					<xs:element name="Штрихкод"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ДополнительныеРеквизиты"
+							type="tns:CatalogTabularSectionRow.Номенклатура.ДополнительныеРеквизиты"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.НоменклатураПрисоединенныеФайлы">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ВладелецФайла"
+							type="xs:string"/>
+					<xs:element name="ДатаСоздания"
+							type="xs:dateTime"/>
+					<xs:element name="Описание"
+							type="xs:string"/>
+					<xs:element name="Размер"
+							type="xs:decimal"/>
+					<xs:element name="Расширение"
+							type="xs:string"/>
+					<xs:element name="ХранимыйФайл"
+							type="xs4:ValueStorage"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.Организации">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="Префикс"
+							type="xs:string"/>
+					<xs:element name="СистемаНалогообложения"
+							type="tns:EnumRef.СистемыНалогообложения"/>
+					<xs:element name="Руководитель"
+							type="xs:string"/>
+					<xs:element name="ГлавныйБухгалтер"
+							type="xs:string"/>
+					<xs:element name="КонтактнаяИнформация"
+							type="tns:CatalogTabularSectionRow.Организации.КонтактнаяИнформация"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="ДополнительныеРеквизиты"
+							type="tns:CatalogTabularSectionRow.Организации.ДополнительныеРеквизиты"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="ИНН"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="КПП"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="НаименованиеПолное"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="СвидетельствоСерияНомер"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="СвидетельствоДатаВыдачи"
+							type="xs:dateTime"
+							minOccurs="0"/>
+					<xs:element name="НомерСчета"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Банк"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="БИК"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ГородБанка"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="КоррСчет"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ЮрФизЛицо"
+							type="tns:EnumRef.ЮрФизЛицо"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.Склады">
+				<xs:sequence>
+					<xs:element name="IsFolder"
+							type="xs:boolean"/>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Parent"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="ГруппаСкладов"
+							type="xs:string"/>
+					<xs:element name="КонтактнаяИнформация"
+							type="tns:CatalogTabularSectionRow.Склады.КонтактнаяИнформация"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.СостоянияЗаявокНаВозвратТоваровОтКлиентов">
+				<xs:sequence>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="Порядок"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.СтраныМира">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Code"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="НаименованиеПолное"
+							type="xs:string"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="КодАльфа2"
+							type="xs:string"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="КодАльфа3"
+							type="xs:string"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.УпаковкиНоменклатуры">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Owner"
+							type="xs:string"/>
+					<xs:element name="Parent"
+							type="xs:string"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="ERPКод"
+							type="xs:string"/>
+					<xs:element name="Вес"
+							type="xs:decimal"/>
+					<xs:element name="ВесЕдиницаИзмерения"
+							type="xs:string"/>
+					<xs:element name="ЕдиницаИзмерения"
+							type="xs:string"/>
+					<xs:element name="Коэффициент"
+							type="xs:decimal"/>
+					<xs:element name="НаименованиеПолное"
+							type="xs:string"/>
+					<xs:element name="Владелец"
+							type="xs:string"/>
+					<xs:element name="Штрихкод"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogObject.ЦеновыеГруппы">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"/>
+					<xs:element name="PredefinedDataName"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Описание"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogStatus">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="ТипОбъекта"
+							type="xs:string"/>
+					<xs:element name="Успешно"
+							type="xs:boolean"/>
+					<xs:element name="ERPКодДоговора"
+							type="xs:string"/>
+					<xs:element name="ERPКодСоглашения"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.ДополнительныеРеквизитыИСведения.ЗависимостиДополнительныхРеквизитов">
+				<xs:sequence>
+					<xs:element name="ЗависимоеСвойство"
+							type="xs:string"/>
+					<xs:element name="Реквизит"
+							nillable="true"/>
+					<xs:element name="Условие"
+							type="xs:string"/>
+					<xs:element name="Значение"
+							nillable="true"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.Клиенты.ДополнительныеРеквизиты">
+				<xs:sequence>
+					<xs:element name="Свойство"/>
+					<xs:element name="Значение"
+							nillable="true"/>
+				</xs:sequence>
+				<xs:attribute name="ТекстоваяСтрока"
+						type="xs:string"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.Клиенты.КонтактнаяИнформация">
+				<xs:sequence>
+					<xs:element name="Тип"
+							type="tns:EnumRef.ТипыКонтактнойИнформации"/>
+					<xs:element name="Вид"
+							type="xs:string"/>
+					<xs:element name="Представление"
+							type="xs:string"/>
+					<xs:element name="ЗначенияПолей"
+							type="xs:string"/>
+				</xs:sequence>
+				<xs:attribute name="Страна"
+						type="xs:string"/>
+				<xs:attribute name="Регион"
+						type="xs:string"/>
+				<xs:attribute name="Город"
+						type="xs:string"/>
+				<xs:attribute name="АдресЭП"
+						type="xs:string"/>
+				<xs:attribute name="ДоменноеИмяСервера"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефона"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефонаБезКодов"
+						type="xs:string"/>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.КонтактныеЛицаКлиентов.КонтактнаяИнформация">
+				<xs:sequence>
+					<xs:element name="Тип"
+							type="tns:EnumRef.ТипыКонтактнойИнформации"/>
+					<xs:element name="Вид"
+							type="xs:string"/>
+					<xs:element name="Представление"
+							type="xs:string"/>
+					<xs:element name="ЗначенияПолей"
+							type="xs:string"/>
+				</xs:sequence>
+				<xs:attribute name="Страна"
+						type="xs:string"/>
+				<xs:attribute name="Регион"
+						type="xs:string"/>
+				<xs:attribute name="Город"
+						type="xs:string"/>
+				<xs:attribute name="АдресЭП"
+						type="xs:string"/>
+				<xs:attribute name="ДоменноеИмяСервера"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефона"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефонаБезКодов"
+						type="xs:string"/>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.Номенклатура.ДополнительныеРеквизиты">
+				<xs:sequence>
+					<xs:element name="Свойство"/>
+					<xs:element name="Значение"
+							nillable="true"/>
+				</xs:sequence>
+				<xs:attribute name="ТекстоваяСтрока"
+						type="xs:string"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.Организации.ДополнительныеРеквизиты">
+				<xs:sequence>
+					<xs:element name="Свойство"/>
+					<xs:element name="Значение"
+							nillable="true"/>
+				</xs:sequence>
+				<xs:attribute name="ТекстоваяСтрока"
+						type="xs:string"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.Организации.КонтактнаяИнформация">
+				<xs:sequence>
+					<xs:element name="Тип"
+							type="tns:EnumRef.ТипыКонтактнойИнформации"/>
+					<xs:element name="Вид"
+							type="xs:string"/>
+					<xs:element name="Представление"
+							type="xs:string"/>
+					<xs:element name="ЗначенияПолей"
+							type="xs:string"/>
+				</xs:sequence>
+				<xs:attribute name="Страна"
+						type="xs:string"/>
+				<xs:attribute name="Регион"
+						type="xs:string"/>
+				<xs:attribute name="Город"
+						type="xs:string"/>
+				<xs:attribute name="АдресЭП"
+						type="xs:string"/>
+				<xs:attribute name="ДоменноеИмяСервера"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефона"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефонаБезКодов"
+						type="xs:string"/>
+			</xs:complexType>
+			<xs:complexType name="CatalogTabularSectionRow.Склады.КонтактнаяИнформация">
+				<xs:sequence>
+					<xs:element name="Тип"
+							type="tns:EnumRef.ТипыКонтактнойИнформации"/>
+					<xs:element name="Вид"
+							type="xs:string"/>
+					<xs:element name="Представление"
+							type="xs:string"/>
+					<xs:element name="ЗначенияПолей"
+							type="xs:string"/>
+				</xs:sequence>
+				<xs:attribute name="Страна"
+						type="xs:string"/>
+				<xs:attribute name="Регион"
+						type="xs:string"/>
+				<xs:attribute name="Город"
+						type="xs:string"/>
+				<xs:attribute name="АдресЭП"
+						type="xs:string"/>
+				<xs:attribute name="ДоменноеИмяСервера"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефона"
+						type="xs:string"/>
+				<xs:attribute name="НомерТелефонаБезКодов"
+						type="xs:string"/>
+			</xs:complexType>
+			<xs:complexType name="DocumentObject.ЗаданиеТорговомуПредставителю">
+				<xs:sequence>
+					<xs:element name="Ref"
+							type="tns:DocumentRef.ЗаданиеТорговомуПредставителю"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Date"
+							type="xs:dateTime"/>
+					<xs:element name="Number"
+							type="xs:string"/>
+					<xs:element name="Posted"
+							type="xs:boolean"/>
+					<xs:element name="Валюта"/>
+					<xs:element name="ВремяНачала"
+							type="xs:dateTime"/>
+					<xs:element name="ВремяОкончания"
+							type="xs:dateTime"/>
+					<xs:element name="ДатаВизитаПлан"
+							type="xs:dateTime"/>
+					<xs:element name="ДатаВизитаФакт"
+							type="xs:dateTime"/>
+					<xs:element name="ДетализацияПоНоменклатуре"
+							type="xs:boolean"/>
+					<xs:element name="ДоговорКлиента"/>
+					<xs:element name="ЖелаемаяДатаОтгрузки"
+							type="xs:dateTime"/>
+					<xs:element name="Клиент"/>
+					<xs:element name="Комментарий"
+							type="xs:string"/>
+					<xs:element name="Контрагент"/>
+					<xs:element name="Организация"/>
+					<xs:element name="Склад"/>
+					<xs:element name="Статус"/>
+					<xs:element name="СтатусОбмена"/>
+					<xs:element name="СуммаПлан"
+							type="xs:decimal"/>
+					<xs:element name="Задачи"
+							type="tns:DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.Задачи"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="Товары"
+							type="tns:DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.Товары"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="ДолгиПоЗаказам"
+							type="tns:DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.ДолгиПоЗаказам"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="РасшифровкаДебиторскойЗадолженности"
+							type="tns:DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.РасшифровкаДебиторскойЗадолженности"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentObject.ЗаказКлиента">
+				<xs:sequence>
+					<xs:element name="Ref"
+							type="tns:DocumentRef.ЗаказКлиента"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Date"
+							type="xs:dateTime"/>
+					<xs:element name="Number"
+							type="xs:string"/>
+					<xs:element name="Posted"
+							type="xs:boolean"/>
+					<xs:element name="АдресДоставки"
+							type="xs:string"/>
+					<xs:element name="Валюта"/>
+					<xs:element name="ВидЦены"/>
+					<xs:element name="ВремяДоставкиПо"
+							type="xs:dateTime"/>
+					<xs:element name="ВремяДоставкиС"
+							type="xs:dateTime"/>
+					<xs:element name="ДатаОтгрузки"
+							type="xs:dateTime"/>
+					<xs:element name="ДоговорКлиента"/>
+					<xs:element name="ДокументОснование"/>
+					<xs:element name="ДополнительнаяИнформацияПоДоставке"
+							type="xs:string"/>
+					<xs:element name="ЖелаемаяДатаОтгрузки"
+							type="xs:dateTime"/>
+					<xs:element name="Клиент"/>
+					<xs:element name="Комиссия"
+							type="xs:boolean"/>
+					<xs:element name="Контрагент"/>
+					<xs:element name="Организация"/>
+					<xs:element name="ПредставлениеДокумента"
+							type="xs:string"/>
+					<xs:element name="Самовывоз"
+							type="xs:boolean"/>
+					<xs:element name="Склад"/>
+					<xs:element name="СостояниеДокумента"/>
+					<xs:element name="СостояниеДокументаПорядок"
+							type="xs:decimal"/>
+					<xs:element name="СтатусДокумента"/>
+					<xs:element name="СтатусОбмена"/>
+					<xs:element name="СуммаДокумента"
+							type="xs:decimal"/>
+					<xs:element name="СуммаНДСДокумента"
+							type="xs:decimal"/>
+					<xs:element name="ПечатнаяФормаДокумента"
+							type="xs4:ValueStorage"/>
+					<xs:element name="СтатусДокументаПорядок"
+							type="xs:decimal"/>
+					<xs:element name="СостояниеДокументаИБ"/>
+					<xs:element name="Просрочен"
+							type="xs:boolean"/>
+					<xs:element name="Товары"
+							type="tns:DocumentTabularSectionRow.ЗаказКлиента.Товары"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="СтатусОбменаПорядок"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДолгаПоДокументу"
+							type="xs:decimal"/>
+					<xs:element name="СуммаОплатПоДокументу"
+							type="xs:decimal"/>
+					<xs:element name="ФормаОплаты"
+							type="tns:EnumRef.ФормыОплаты"
+							nillable="true"/>
+					<xs:element name="ДатаПредоплатыПоДокументу"
+							type="xs:dateTime"/>
+					<xs:element name="СуммаПредоплатыПоДокументу"
+							type="xs:decimal"/>
+					<xs:element name="ДатаОплаты"
+							type="xs:dateTime"/>
+					<xs:element name="ДатаСледующегоПлатежа"
+							type="xs:dateTime"/>
+					<xs:element name="СуммаСледующегоПлатежа"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДолгаПоДокументуУП"
+							type="xs:decimal"/>
+					<xs:element name="Комментарий"
+							type="xs:string"/>
+					<xs:element name="ДополнительныеРеквизиты"
+							type="tns:DocumentTabularSectionRow.ЗаказКлиента.ДополнительныеРеквизиты"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentObject.ЗаявкаНаВозвратТоваровОтКлиента">
+				<xs:sequence>
+					<xs:element name="Ref"
+							type="tns:DocumentRef.ЗаявкаНаВозвратТоваровОтКлиента"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Date"
+							type="xs:dateTime"/>
+					<xs:element name="Number"
+							type="xs:string"/>
+					<xs:element name="Posted"
+							type="xs:boolean"/>
+					<xs:element name="АдресДоставки"
+							type="xs:string"/>
+					<xs:element name="Валюта"/>
+					<xs:element name="ВидЦены"/>
+					<xs:element name="ВремяДоставкиПо"
+							type="xs:dateTime"/>
+					<xs:element name="ВремяДоставкиС"
+							type="xs:dateTime"/>
+					<xs:element name="ДатаПоступления"
+							type="xs:dateTime"/>
+					<xs:element name="ДоговорКлиента"/>
+					<xs:element name="Клиент"/>
+					<xs:element name="Комиссия"
+							type="xs:boolean"/>
+					<xs:element name="Комментарий"
+							type="xs:string"/>
+					<xs:element name="Контрагент"/>
+					<xs:element name="Организация"/>
+					<xs:element name="ПечатнаяФормаДокумента"
+							type="xs4:ValueStorage"/>
+					<xs:element name="ПредставлениеДокумента"
+							type="xs:string"/>
+					<xs:element name="ПричинаВозврата"
+							type="xs:string"/>
+					<xs:element name="Самовывоз"
+							type="xs:boolean"/>
+					<xs:element name="Склад"/>
+					<xs:element name="СостояниеДокумента"/>
+					<xs:element name="СостояниеДокументаПорядок"
+							type="xs:decimal"/>
+					<xs:element name="СтатусДокумента"/>
+					<xs:element name="СтатусДокументаПорядок"
+							type="xs:decimal"/>
+					<xs:element name="СтатусОбмена"/>
+					<xs:element name="СтатусОбменаПорядок"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДокумента"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДолгаПоДокументу"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДолгаПоДокументуУП"
+							type="xs:decimal"/>
+					<xs:element name="СуммаНДСДокумента"
+							type="xs:decimal"/>
+					<xs:element name="ФормаОплаты"
+							type="tns:EnumRef.ФормыОплаты"
+							nillable="true"/>
+					<xs:element name="Товары"
+							type="tns:DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.Товары"
+							minOccurs="0"
+							maxOccurs="99999"/>
+					<xs:element name="ДокументОснование"
+							type="tns:ДокументОснованиеЗаявка"
+							nillable="true"/>
+					<xs:element name="СпособКомпенсации"/>
+					<xs:element name="ДополнительнаяИнформацияПоДоставке"
+							type="xs:string"/>
+					<xs:element name="ЖелаемаяДатаПоступления"
+							type="xs:dateTime"/>
+					<xs:element name="ДополнительныеРеквизиты"
+							type="tns:DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.ДополнительныеРеквизиты"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentObject.ОплатаКлиента">
+				<xs:sequence>
+					<xs:element name="Ref"
+							type="tns:DocumentRef.ОплатаКлиента"/>
+					<xs:element name="DeletionMark"
+							type="xs:boolean"/>
+					<xs:element name="Date"
+							type="xs:dateTime"/>
+					<xs:element name="Number"
+							type="xs:string"/>
+					<xs:element name="Posted"
+							type="xs:boolean"/>
+					<xs:element name="Валюта"/>
+					<xs:element name="ВидПлатежнойКарты"
+							type="xs:string"/>
+					<xs:element name="ДатаВходящегоДокумента"
+							type="xs:dateTime"
+							nillable="true"/>
+					<xs:element name="ДоговорКлиента"/>
+					<xs:element name="ДокументОснование"
+							type="tns:DocumentRef.ЗаказКлиента"/>
+					<xs:element name="Клиент"/>
+					<xs:element name="Контрагент"/>
+					<xs:element name="НомерВходящегоДокумента"
+							type="xs:string"
+							nillable="true"/>
+					<xs:element name="НомерПлатежнойКарты"
+							type="xs:string"
+							nillable="true"/>
+					<xs:element name="Организация"/>
+					<xs:element name="ПредставлениеДокумента"
+							type="xs:string"/>
+					<xs:element name="СтатусОбмена"/>
+					<xs:element name="СтатусОбменаПорядок"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДокумента"
+							type="xs:decimal"/>
+					<xs:element name="ФормаОплаты"
+							type="tns:EnumRef.ФормыОплаты"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="DocumentRef.ЗаданиеТорговомуПредставителю">
+				<xs:restriction/>
+			</xs:simpleType>
+			<xs:simpleType name="DocumentRef.ЗаказКлиента">
+				<xs:restriction/>
+			</xs:simpleType>
+			<xs:simpleType name="DocumentRef.ЗаявкаНаВозвратТоваровОтКлиента">
+				<xs:restriction/>
+			</xs:simpleType>
+			<xs:simpleType name="DocumentRef.ОплатаКлиента">
+				<xs:restriction/>
+			</xs:simpleType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.ДолгиПоЗаказам">
+				<xs:sequence>
+					<xs:element name="ЗаказКлиента"
+							type="tns:DocumentRef.ЗаказКлиента"/>
+					<xs:element name="Валюта"/>
+					<xs:element name="НашДолг"
+							type="xs:decimal"/>
+					<xs:element name="ПредставлениеЗаказа"
+							type="xs:string"/>
+					<xs:element name="ДолгКлиента"
+							type="xs:decimal"/>
+					<xs:element name="КОплатеПросрочено"
+							type="xs:decimal"/>
+					<xs:element name="КОтгрузкеПросрочено"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.Задачи">
+				<xs:sequence>
+					<xs:element name="ОписаниеЗадачи"
+							type="xs:string"/>
+					<xs:element name="Выполнена"
+							type="xs:boolean"/>
+					<xs:element name="ОписаниеРезультата"
+							type="xs:string"
+							nillable="true"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.РасшифровкаДебиторскойЗадолженности">
+				<xs:sequence>
+					<xs:element name="ЗаказКлиента"
+							type="tns:DocumentRef.ЗаказКлиента"/>
+					<xs:element name="Дата"
+							type="xs:dateTime"/>
+					<xs:element name="РасчетныйДокумент"
+							type="tns:DocumentRef.ЗаказКлиента"/>
+					<xs:element name="ПредставлениеРасчетногоДокумента"
+							type="xs:string"/>
+					<xs:element name="УменьшениеДолга"
+							type="xs:decimal"/>
+					<xs:element name="УвеличениеДолга"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаданиеТорговомуПредставителю.Товары">
+				<xs:sequence>
+					<xs:element name="Количество"
+							type="xs:decimal"/>
+					<xs:element name="КоличествоУпаковок"
+							type="xs:decimal"/>
+					<xs:element name="КоличествоПлан"
+							type="xs:decimal"/>
+					<xs:element name="КоличествоУпаковокПлан"
+							type="xs:decimal"/>
+					<xs:element name="Номенклатура"/>
+					<xs:element name="ПроцентРучнойСкидки"
+							type="xs:decimal"/>
+					<xs:element name="Сумма"
+							type="xs:decimal"/>
+					<xs:element name="СуммаРучнойСкидки"
+							type="xs:decimal"/>
+					<xs:element name="СуммаНДС"
+							type="xs:decimal"/>
+					<xs:element name="Упаковка"/>
+					<xs:element name="Цена"
+							type="xs:decimal"/>
+					<xs:element name="ВидЦены"/>
+					<xs:element name="СуммаСНДС"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаказКлиента.ДополнительныеРеквизиты">
+				<xs:sequence>
+					<xs:element name="Свойство"/>
+					<xs:element name="Значение"
+							nillable="true"/>
+				</xs:sequence>
+				<xs:attribute name="ТекстоваяСтрока"
+						type="xs:string"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаказКлиента.Товары">
+				<xs:sequence>
+					<xs:element name="Количество"
+							type="xs:decimal"/>
+					<xs:element name="КоличествоУпаковок"
+							type="xs:decimal"/>
+					<xs:element name="Номенклатура"/>
+					<xs:element name="Отменено"
+							type="xs:boolean"/>
+					<xs:element name="ПроцентРучнойСкидки"
+							type="xs:decimal"/>
+					<xs:element name="Склад"/>
+					<xs:element name="Сумма"
+							type="xs:decimal"/>
+					<xs:element name="СуммаРучнойСкидки"
+							type="xs:decimal"/>
+					<xs:element name="СуммаНДС"
+							type="xs:decimal"/>
+					<xs:element name="Упаковка"/>
+					<xs:element name="Цена"
+							type="xs:decimal"/>
+					<xs:element name="ВидЦены"/>
+					<xs:element name="СуммаСНДС"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.ДополнительныеРеквизиты">
+				<xs:sequence>
+					<xs:element name="Свойство"/>
+					<xs:element name="Значение"
+							nillable="true"/>
+				</xs:sequence>
+				<xs:attribute name="ТекстоваяСтрока"
+						type="xs:string"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.Товары">
+				<xs:sequence>
+					<xs:element name="Количество"
+							type="xs:decimal"/>
+					<xs:element name="КоличествоУпаковок"
+							type="xs:decimal"/>
+					<xs:element name="Номенклатура"/>
+					<xs:element name="Отменено"
+							type="xs:boolean"/>
+					<xs:element name="ПроцентРучнойСкидки"
+							type="xs:decimal"/>
+					<xs:element name="Склад"/>
+					<xs:element name="Сумма"
+							type="xs:decimal"/>
+					<xs:element name="СуммаРучнойСкидки"
+							type="xs:decimal"/>
+					<xs:element name="СуммаНДС"
+							type="xs:decimal"/>
+					<xs:element name="Упаковка"/>
+					<xs:element name="Цена"
+							type="xs:decimal"/>
+					<xs:element name="ВидЦены"/>
+					<xs:element name="СуммаСНДС"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="EnumRef.СистемыНалогообложения">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value=""/>
+					<xs:enumeration value="Общая"/>
+					<xs:enumeration value="Упрощенная"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="EnumRef.СтавкиНДС">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value=""/>
+					<xs:enumeration value="НДС18"/>
+					<xs:enumeration value="НДС18_118"/>
+					<xs:enumeration value="НДС10"/>
+					<xs:enumeration value="НДС10_110"/>
+					<xs:enumeration value="НДС0"/>
+					<xs:enumeration value="БезНДС"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="EnumRef.ТипыЗначенийДополнительныхРеквизитов">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value=""/>
+					<xs:enumeration value="Булево"/>
+					<xs:enumeration value="Дата"/>
+					<xs:enumeration value="Строка"/>
+					<xs:enumeration value="Число"/>
+					<xs:enumeration value="СправочникСсылкаЗначенияСвойствОбъектов"/>
+					<xs:enumeration value="СправочникСсылкаЗначенияСвойствОбъектовИерархия"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="EnumRef.ТипыКонтактнойИнформации">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value=""/>
+					<xs:enumeration value="Адрес"/>
+					<xs:enumeration value="Телефон"/>
+					<xs:enumeration value="АдресЭлектроннойПочты"/>
+					<xs:enumeration value="Skype"/>
+					<xs:enumeration value="ВебСтраница"/>
+					<xs:enumeration value="Факс"/>
+					<xs:enumeration value="Другое"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="EnumRef.ФормыОплаты">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value=""/>
+					<xs:enumeration value="Наличная"/>
+					<xs:enumeration value="Безналичная"/>
+					<xs:enumeration value="ПлатежнаяКарта"/>
+					<xs:enumeration value="Взаимозачет"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="EnumRef.ЮрФизЛицо">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value=""/>
+					<xs:enumeration value="ЮрЛицо"/>
+					<xs:enumeration value="ФизЛицо"/>
+					<xs:enumeration value="ЮрЛицоНеРезидент"/>
+					<xs:enumeration value="ИндивидуальныйПредприниматель"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="InformationRegisterRecord.ПравилаПродаж">
+				<xs:sequence>
+					<xs:element name="Клиент"
+							type="xs:string"/>
+					<xs:element name="ДоговорКлиента"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="InformationRegisterRecord.ТоварыНаСкладах">
+				<xs:sequence>
+					<xs:element name="Номенклатура"
+							type="xs:string"/>
+					<xs:element name="Склад"
+							type="xs:string"/>
+					<xs:element name="ВНаличии"
+							type="xs:decimal"/>
+					<xs:element name="СостояниеОстаткаИндекс"
+							type="xs:decimal"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="InformationRegisterRecord.ЦеныНоменклатуры">
+				<xs:sequence>
+					<xs:element name="ВидЦены"
+							type="xs:string"/>
+					<xs:element name="Номенклатура"
+							type="xs:string"/>
+					<xs:element name="Склад"
+							type="xs:string"/>
+					<xs:element name="Цена"
+							type="xs:decimal"/>
+					<xs:element name="Остаток"
+							type="xs:decimal"/>
+					<xs:element name="Упаковка"
+							type="xs:string"/>
+					<xs:element name="ВидНоменклатуры"
+							type="xs:string"/>
+					<xs:element name="РодительНоменклатуры"
+							type="xs:string"/>
+					<xs:element name="СостояниеОстаткаИндекс"
+							type="xs:decimal"/>
+					<xs:element name="СтрокаПоиска"
+							type="xs:string"/>
+					<xs:element name="ЦеноваяГруппа"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="InformationRegisterRecord.ЦеныНоменклатурыПоДоговорамКлиентов">
+				<xs:sequence>
+					<xs:element name="ДоговорКлиента"
+							type="xs:string"/>
+					<xs:element name="ВидЦены"
+							type="xs:string"/>
+					<xs:element name="Номенклатура"
+							type="xs:string"/>
+					<xs:element name="Склад"
+							type="xs:string"/>
+					<xs:element name="Цена"
+							type="xs:decimal"/>
+					<xs:element name="Остаток"
+							type="xs:decimal"/>
+					<xs:element name="Упаковка"
+							type="xs:string"/>
+					<xs:element name="ВидНоменклатуры"
+							type="xs:string"/>
+					<xs:element name="РодительНоменклатуры"
+							type="xs:string"/>
+					<xs:element name="СостояниеОстаткаИндекс"
+							type="xs:decimal"/>
+					<xs:element name="СтрокаПоиска"
+							type="xs:string"/>
+					<xs:element name="ЦеноваяГруппа"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="JobTargetSettings">
+				<xs:sequence>
+					<xs:element name="ЗаполнятьЗаданияПоДаннымИсторииПродаж"
+							type="xs:boolean"/>
+					<xs:element name="ПолучатьИнформациюОРасчетахСКлиентами"
+							type="xs:boolean"/>
+					<xs:element name="НачалоПериодаАнализаИсторииПродаж"
+							type="xs:dateTime"/>
+					<xs:element name="КонецПериодаАнализаИсторииПродаж"
+							type="xs:dateTime"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="JobTargetStatus">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="Статус"
+							type="xs:string"/>
+					<xs:element name="ПечатнаяФормаЗаказа"
+							type="xs4:ValueStorage"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="MessageExchange">
+				<xs:sequence>
+					<xs:element name="ResultMessage"
+							type="xs:string"/>
+					<xs:element name="Success"
+							type="xs:boolean"/>
+					<xs:element name="Continue"
+							type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="OrderStatus">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="ДатаОтгрузки"
+							type="xs:dateTime"/>
+					<xs:element name="Изменен"
+							type="xs:boolean"/>
+					<xs:element name="ПечатнаяФормаДокумента"
+							type="xs4:ValueStorage"/>
+					<xs:element name="ПометкаУдаления"
+							type="xs:boolean"/>
+					<xs:element name="Проведен"
+							type="xs:boolean"/>
+					<xs:element name="Просрочен"
+							type="xs:boolean"/>
+					<xs:element name="Состояние"
+							type="xs:string"/>
+					<xs:element name="Статус"
+							type="xs:string"/>
+					<xs:element name="СуммаДолгаПоДокументуУП"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДокументаУП"
+							type="xs:decimal"/>
+					<xs:element name="СуммаНДСДокументаУП"
+							type="xs:decimal"/>
+					<xs:element name="ДатаСледующегоПлатежа"
+							type="xs:dateTime"/>
+					<xs:element name="ДатаПредоплатыПоДокументу"
+							type="xs:dateTime"/>
+					<xs:element name="СуммаПредоплатыПоДокументу"
+							type="xs:decimal"/>
+					<xs:element name="ДополнительныеРеквизиты"
+							type="tns:DocumentTabularSectionRow.ЗаказКлиента.ДополнительныеРеквизиты"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="PaymentStatus">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="Проведен"
+							type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Permit">
+				<xs:sequence>
+					<xs:element name="ResultMessage"
+							type="xs:string"/>
+					<xs:element name="Success"
+							type="xs:boolean"/>
+					<xs:element name="DeleteAppData"
+							type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="RequestToReturnStatus">
+				<xs:sequence>
+					<xs:element name="ref"
+							type="xs:string"/>
+					<xs:element name="ДатаОтгрузки"
+							type="xs:dateTime"/>
+					<xs:element name="ДатаПоступления"
+							type="xs:dateTime"/>
+					<xs:element name="Изменен"
+							type="xs:boolean"/>
+					<xs:element name="ПечатнаяФормаДокумента"
+							type="xs4:ValueStorage"/>
+					<xs:element name="ПометкаУдаления"
+							type="xs:boolean"/>
+					<xs:element name="Проведен"
+							type="xs:boolean"/>
+					<xs:element name="Состояние"
+							type="xs:string"/>
+					<xs:element name="Статус"
+							type="xs:string"/>
+					<xs:element name="СуммаДолгаПоДокументуУП"
+							type="xs:decimal"/>
+					<xs:element name="СуммаДокументаУП"
+							type="xs:decimal"/>
+					<xs:element name="СуммаНДСДокументаУП"
+							type="xs:decimal"/>
+					<xs:element name="ДополнительныеРеквизиты"
+							type="tns:DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.ДополнительныеРеквизиты"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="99999"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Settings">
+				<xs:sequence>
+					<xs:element name="ResultMessage"
+							type="xs:string"/>
+					<xs:element name="Success"
+							type="xs:boolean"/>
+					<xs:element name="AddChangeCustomer"
+							type="xs:boolean"/>
+					<xs:element name="AddChangeCustomerOrders"
+							type="xs:boolean"/>
+					<xs:element name="UsingCustomerAgreement"
+							type="xs:decimal"/>
+					<xs:element name="UsePricesInOrderLine"
+							type="xs:boolean"/>
+					<xs:element name="UseCustomerContract"
+							type="xs:boolean"/>
+					<xs:element name="UseGoodsBalance"
+							type="xs:boolean"/>
+					<xs:element name="PartnersHowContractors"
+							type="xs:boolean"/>
+					<xs:element name="UseCommission"
+							type="xs:boolean"/>
+					<xs:element name="UseManualDiscounts"
+							type="xs:boolean"/>
+					<xs:element name="UseStoreInOrderLine"
+							type="xs:boolean"/>
+					<xs:element name="UseOrderStatus"
+							type="xs:boolean"/>
+					<xs:element name="ChangePriceInOrder"
+							type="xs:boolean"/>
+					<xs:element name="FrequencyExchangeRates"
+							type="xs:decimal"/>
+					<xs:element name="FrequencyExchangeBalance"
+							type="xs:decimal"/>
+					<xs:element name="PrefixIB"
+							type="xs:string"/>
+					<xs:element name="MessageNumberIn"
+							type="xs:decimal"/>
+					<xs:element name="MessageNumberOut"
+							type="xs:decimal"/>
+					<xs:element name="DetailJobTargets"
+							type="xs:boolean"/>
+					<xs:element name="UsingJobTargets"
+							type="xs:decimal"/>
+					<xs:element name="UseCashPayment"
+							type="xs:boolean"/>
+					<xs:element name="UseCardPayment"
+							type="xs:boolean"/>
+					<xs:element name="UseCashRegister"
+							type="xs:boolean"/>
+					<xs:element name="CardsTypes"
+							type="xs:string"/>
+					<xs:element name="UsePushNotifications"
+							type="xs:boolean"/>
+					<xs:element name="GoogleCloudProjectNumber"
+							type="xs:string"/>
+					<xs:element name="UseWeight"
+							type="xs:boolean"/>
+					<xs:element name="UseImages"
+							type="xs:boolean"/>
+					<xs:element name="UnitWeight"
+							type="xs:string"/>
+					<xs:element name="UseRequestsToReturnOfGoodsByClient"
+							type="xs:boolean"/>
+					<xs:element name="UseSimplifiedClientInput"
+							type="xs:boolean"/>
+					<xs:element name="CheckTINRussianRules"
+							type="xs:boolean"/>
+					<xs:element name="UseAdditionalProps"
+							type="xs:boolean"/>
+					<xs:element name="UseCommonAdditionalValues"
+							type="xs:boolean"/>
+					<xs:element name="UseCommonAdditionalProps"
+							type="xs:boolean"/>
+					<xs:element name="ShowOddments"
+							type="xs:boolean"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ДокументОснованиеЗаявка">
+				<xs:union memberTypes="tns:DocumentRef.ЗаказКлиента tns:DocumentRef.ЗаданиеТорговомуПредставителю"/>
+			</xs:simpleType>
+			<xs:element name="FillCatalogs">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="MessageExchange"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillCatalogsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillCustomersOrders">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="MessageExchange"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillCustomersOrdersResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillCustomersPayments">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="MessageExchange"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillCustomersPaymentsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillJobTargets">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="MessageExchange"
+								type="tns:MessageExchange"/>
+						<xs:element name="JobTargetSettings"
+								type="tns:JobTargetSettings"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillJobTargetsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillPushNotificationsSubscriberID">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="PushNotificationsSubscriberID"
+								type="xs1:DeliverableNotificationSubscriberID"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillPushNotificationsSubscriberIDResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetJobTargets">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetJobTargetsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetCatalogs">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetCatalogsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetCustomers">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="AllCustomers"
+								type="xs:boolean"
+								nillable="true"/>
+						<xs:element name="Customer"
+								type="xs:string"
+								nillable="true"/>
+						<xs:element name="Address"
+								type="xs:string"
+								nillable="true"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetCustomersResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"
+								nillable="true"/>
+						<xs:element name="Address"
+								type="xs:string"
+								nillable="true"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetOddments">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="Address"
+								type="xs:string"
+								nillable="true"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetOddmentsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+						<xs:element name="Address"
+								type="xs:string"
+								nillable="true"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetPriceList">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="AllPrices"
+								type="xs:boolean"
+								nillable="true"/>
+						<xs:element name="Address"
+								type="xs:string"
+								nillable="true"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetPriceListResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+						<xs:element name="Address"
+								type="xs:string"
+								nillable="true"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSettings">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSettingsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:Settings"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetStatusCustomersOrders">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="MessageExchange"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetStatusCustomersOrdersResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="StartExchange">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileApplicationVersion"
+								type="xs:string"/>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="StartExchangeResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:Permit"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillRequestsToReturn">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="MessageExchange"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="FillRequestsToReturnResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetDocumentsStatus">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="MobileDeviceID"
+								type="xs:string"/>
+						<xs:element name="MessageExchange"
+								type="tns:MessageExchange"/>
+						<xs:element name="TypeOfDocs"
+								type="xs:decimal"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetDocumentsStatusResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="tns:MessageExchange"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+		<xs:schema xmlns:tns="http://v8.1c.ru/8.1/data/core"
+				xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				targetNamespace="http://v8.1c.ru/8.1/data/core"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:simpleType name="AllowedLength">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Fixed"/>
+					<xs:enumeration value="Variable"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AllowedSign">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Any"/>
+					<xs:enumeration value="Nonnegative"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Array">
+				<xs:sequence>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="BinaryDataQualifiers">
+				<xs:sequence>
+					<xs:element name="Length"
+							type="xs:decimal"/>
+					<xs:element name="AllowedLength"
+							type="tns:AllowedLength"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="CompositeID">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="-?[0-9]+(:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="DataFillError">
+				<xs:sequence>
+					<xs:element name="Data"
+							type="xs:string"/>
+					<xs:element name="DataDescr"
+							type="xs:string"/>
+					<xs:element name="Text"
+							type="xs:string"/>
+					<xs:element name="Status"
+							type="tns:FillCheckErrorStatus"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DataFillErrors">
+				<xs:sequence>
+					<xs:element name="item"
+							type="tns:DataFillError"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="DateFractions">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Date"/>
+					<xs:enumeration value="Time"/>
+					<xs:enumeration value="DateTime"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="DateQualifiers">
+				<xs:sequence>
+					<xs:element name="DateFractions"
+							type="tns:DateFractions"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ErrorCategory">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="AccessViolation"/>
+					<xs:enumeration value="LocalFileAccessError"/>
+					<xs:enumeration value="NetworkError"/>
+					<xs:enumeration value="PrinterError"/>
+					<xs:enumeration value="ScriptCompileError"/>
+					<xs:enumeration value="ScriptRuntimeError"/>
+					<xs:enumeration value="ScriptUseError"/>
+					<xs:enumeration value="ExceptionRaisedFromScript"/>
+					<xs:enumeration value="CollaborationSystemError"/>
+					<xs:enumeration value="DataCompositionSettingsError"/>
+					<xs:enumeration value="SessionError"/>
+					<xs:enumeration value="StoredDataError"/>
+					<xs:enumeration value="FullTextSearchError"/>
+					<xs:enumeration value="ExternalDataSourceError"/>
+					<xs:enumeration value="GotoURLError"/>
+					<xs:enumeration value="OtherError"/>
+					<xs:enumeration value="AllErrors"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Exception">
+				<xs:complexContent>
+					<xs:extension base="tns:GenericException">
+						<xs:sequence>
+							<xs:element name="data"
+									type="xs:base64Binary"
+									minOccurs="0"/>
+						</xs:sequence>
+					</xs:extension>
+				</xs:complexContent>
+			</xs:complexType>
+			<xs:simpleType name="FileDragMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="AsFile"/>
+					<xs:enumeration value="AsFileRef"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="FillCheckErrorStatus">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Error"/>
+					<xs:enumeration value="Warning"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="FillChecking">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="DontCheck"/>
+					<xs:enumeration value="ShowError"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="FixedArray">
+				<xs:sequence>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="FixedMap">
+				<xs:sequence>
+					<xs:element name="pair"
+							type="tns:KeyAndValue"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="FixedStructure">
+				<xs:sequence>
+					<xs:element name="Property"
+							minOccurs="0"
+							maxOccurs="unbounded">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="Value"
+										nillable="true"/>
+							</xs:sequence>
+							<xs:attribute name="name"
+									type="xs:NMTOKEN"
+									use="required"/>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="GenericException"
+					abstract="true">
+				<xs:sequence>
+					<xs:element name="descr"
+							type="xs:string"/>
+					<xs:element name="inner"
+							type="tns:GenericException"
+							minOccurs="0"/>
+					<xs:element name="category"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="uiHelperUUID"
+							type="tns:UUID"
+							minOccurs="0"/>
+					<xs:element name="creationStack"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="clsid"
+						type="tns:UUID"
+						use="required"/>
+				<xs:attribute name="encoded"
+						type="xs:boolean"
+						default="false"/>
+			</xs:complexType>
+			<xs:complexType name="KeyAndValue">
+				<xs:sequence>
+					<xs:element name="Key"/>
+					<xs:element name="Value"
+							nillable="true"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="LocalStringItemType">
+				<xs:sequence>
+					<xs:element name="lang"
+							type="xs:NMTOKEN"/>
+					<xs:element name="content"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="LocalStringType">
+				<xs:sequence>
+					<xs:element name="item"
+							type="tns:LocalStringItemType"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="MainClientApplicationWindowMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Normal"/>
+					<xs:enumeration value="Workplace"/>
+					<xs:enumeration value="FullscreenWorkplace"/>
+					<xs:enumeration value="Kiosk"/>
+					<xs:enumeration value="EmbeddedWorkplace"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Map">
+				<xs:sequence>
+					<xs:element name="pair"
+							type="tns:KeyAndValue"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="Null">
+				<xs:restriction base="xs:string">
+					<xs:length value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="NumberQualifiers">
+				<xs:sequence>
+					<xs:element name="Digits"
+							type="xs:decimal"/>
+					<xs:element name="FractionDigits"
+							type="xs:decimal"/>
+					<xs:element name="AllowedSign"
+							type="tns:AllowedSign"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ObjectVersion">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="[0-9a-fA-F]{40}"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="StandardBeginningDate">
+				<xs:sequence>
+					<xs:element name="variant"/>
+					<xs:element name="date"
+							type="xs:dateTime"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="StandardBeginningDateVariant">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Custom"/>
+					<xs:enumeration value="BeginningOfThisDay"/>
+					<xs:enumeration value="BeginningOfThisWeek"/>
+					<xs:enumeration value="BeginningOfThisTenDays"/>
+					<xs:enumeration value="BeginningOfThisMonth"/>
+					<xs:enumeration value="BeginningOfThisQuarter"/>
+					<xs:enumeration value="BeginningOfThisHalfYear"/>
+					<xs:enumeration value="BeginningOfThisYear"/>
+					<xs:enumeration value="BeginningOfLastDay"/>
+					<xs:enumeration value="BeginningOfLastWeek"/>
+					<xs:enumeration value="BeginningOfLastTenDays"/>
+					<xs:enumeration value="BeginningOfLastMonth"/>
+					<xs:enumeration value="BeginningOfLastQuarter"/>
+					<xs:enumeration value="BeginningOfLastHalfYear"/>
+					<xs:enumeration value="BeginningOfLastYear"/>
+					<xs:enumeration value="BeginningOfNextDay"/>
+					<xs:enumeration value="BeginningOfNextWeek"/>
+					<xs:enumeration value="BeginningOfNextTenDays"/>
+					<xs:enumeration value="BeginningOfNextMonth"/>
+					<xs:enumeration value="BeginningOfNextQuarter"/>
+					<xs:enumeration value="BeginningOfNextHalfYear"/>
+					<xs:enumeration value="BeginningOfNextYear"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="StandardPeriod">
+				<xs:sequence>
+					<xs:element name="variant"/>
+					<xs:element name="startDate"
+							type="xs:dateTime"
+							minOccurs="0"/>
+					<xs:element name="endDate"
+							type="xs:dateTime"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="StandardPeriodVariant">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Custom"/>
+					<xs:enumeration value="Today"/>
+					<xs:enumeration value="ThisWeek"/>
+					<xs:enumeration value="ThisTenDays"/>
+					<xs:enumeration value="ThisMonth"/>
+					<xs:enumeration value="ThisQuarter"/>
+					<xs:enumeration value="ThisHalfYear"/>
+					<xs:enumeration value="ThisYear"/>
+					<xs:enumeration value="FromBeginningOfThisWeek"/>
+					<xs:enumeration value="FromBeginningOfThisTenDays"/>
+					<xs:enumeration value="FromBeginningOfThisMonth"/>
+					<xs:enumeration value="FromBeginningOfThisQuarter"/>
+					<xs:enumeration value="FromBeginningOfThisHalfYear"/>
+					<xs:enumeration value="FromBeginningOfThisYear"/>
+					<xs:enumeration value="Yesterday"/>
+					<xs:enumeration value="LastWeek"/>
+					<xs:enumeration value="LastTenDays"/>
+					<xs:enumeration value="LastMonth"/>
+					<xs:enumeration value="LastQuarter"/>
+					<xs:enumeration value="LastHalfYear"/>
+					<xs:enumeration value="LastYear"/>
+					<xs:enumeration value="LastWeekTillSameWeekDay"/>
+					<xs:enumeration value="LastTenDaysTillSameDayNumber"/>
+					<xs:enumeration value="LastMonthTillSameDate"/>
+					<xs:enumeration value="LastQuarterTillSameDate"/>
+					<xs:enumeration value="LastHalfYearTillSameDate"/>
+					<xs:enumeration value="LastYearTillSameDate"/>
+					<xs:enumeration value="Tomorrow"/>
+					<xs:enumeration value="NextWeek"/>
+					<xs:enumeration value="NextTenDays"/>
+					<xs:enumeration value="NextMonth"/>
+					<xs:enumeration value="NextQuarter"/>
+					<xs:enumeration value="NextHalfYear"/>
+					<xs:enumeration value="NextYear"/>
+					<xs:enumeration value="NextWeekTillSameWeekDay"/>
+					<xs:enumeration value="NextTenDaysTillSameDayNumber"/>
+					<xs:enumeration value="NextMonthTillSameDate"/>
+					<xs:enumeration value="NextQuarterTillSameDate"/>
+					<xs:enumeration value="NextHalfYearTillSameDate"/>
+					<xs:enumeration value="NextYearTillSameDate"/>
+					<xs:enumeration value="TillEndOfThisWeek"/>
+					<xs:enumeration value="TillEndOfThisTenDays"/>
+					<xs:enumeration value="TillEndOfThisMonth"/>
+					<xs:enumeration value="TillEndOfThisQuarter"/>
+					<xs:enumeration value="TillEndOfThisHalfYear"/>
+					<xs:enumeration value="TillEndOfThisYear"/>
+					<xs:enumeration value="Last7Days"/>
+					<xs:enumeration value="Next7Days"/>
+					<xs:enumeration value="Month"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="StringQualifiers">
+				<xs:sequence>
+					<xs:element name="Length"
+							type="xs:decimal"/>
+					<xs:element name="AllowedLength"
+							type="tns:AllowedLength"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Structure">
+				<xs:sequence>
+					<xs:element name="Property"
+							minOccurs="0"
+							maxOccurs="unbounded">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="Value"
+										nillable="true"/>
+							</xs:sequence>
+							<xs:attribute name="name"
+									type="xs:NMTOKEN"
+									use="required"/>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="Type">
+				<xs:restriction base="xs:QName"/>
+			</xs:simpleType>
+			<xs:complexType name="TypeDescription">
+				<xs:sequence>
+					<xs:element name="Type"
+							type="xs:QName"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="TypeSet"
+							type="xs:QName"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="TypeId"
+							type="tns:UUID"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="NumberQualifiers"
+							type="tns:NumberQualifiers"
+							minOccurs="0"/>
+					<xs:element name="StringQualifiers"
+							type="tns:StringQualifiers"
+							minOccurs="0"/>
+					<xs:element name="DateQualifiers"
+							type="tns:DateQualifiers"
+							minOccurs="0"/>
+					<xs:element name="BinaryDataQualifiers"
+							type="tns:BinaryDataQualifiers"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="UUID">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="ValueListItemType">
+				<xs:sequence>
+					<xs:element name="value"
+							nillable="true"/>
+					<xs:element name="presentation"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="checkState"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="picture"
+							minOccurs="0"/>
+					<xs:element name="id"
+							type="xs:long"
+							minOccurs="0"/>
+					<xs:element name="formatPresentationSpecified"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="formatPresentation"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueListType">
+				<xs:choice>
+					<xs:element name="valueType"
+							type="tns:TypeDescription"/>
+					<xs:element name="availableValues"
+							type="tns:ValueListType"
+							minOccurs="0"/>
+					<xs:element name="lastId"
+							type="xs:long"
+							minOccurs="0"/>
+					<xs:element name="item"
+							type="tns:ValueListItemType"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:choice>
+			</xs:complexType>
+			<xs:simpleType name="ValueStorage">
+				<xs:restriction base="xs:base64Binary"/>
+			</xs:simpleType>
+			<xs:complexType name="ValueTable">
+				<xs:sequence>
+					<xs:element name="column"
+							type="tns:ValueTableColumn"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="index"
+							type="tns:ValueTableIndex"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="row"
+							type="tns:ValueTableRow"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTableColumn">
+				<xs:sequence>
+					<xs:element name="Name"
+							type="xs:NMTOKEN"
+							minOccurs="0"/>
+					<xs:element name="ValueType"
+							type="tns:TypeDescription"
+							minOccurs="0"/>
+					<xs:element name="Title"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Width"
+							type="xs:nonNegativeInteger"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTableIndex">
+				<xs:sequence>
+					<xs:element name="column"
+							type="xs:NMTOKEN"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTableRow">
+				<xs:sequence>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTree">
+				<xs:sequence>
+					<xs:element name="column"
+							type="tns:ValueTreeColumn"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="row"
+							type="tns:ValueTreeRow"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTreeColumn">
+				<xs:sequence>
+					<xs:element name="Name"
+							type="xs:NMTOKEN"
+							minOccurs="0"/>
+					<xs:element name="ValueType"
+							type="tns:TypeDescription"
+							minOccurs="0"/>
+					<xs:element name="Title"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Width"
+							type="xs:nonNegativeInteger"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTreeRow">
+				<xs:sequence>
+					<xs:element name="row"
+							type="tns:ValueTreeRow"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+		</xs:schema>
+	</types>
+	<message name="FillCatalogsRequestMessage">
+		<part name="parameters"
+				element="tns:FillCatalogs"/>
+	</message>
+	<message name="FillCatalogsResponseMessage">
+		<part name="parameters"
+				element="tns:FillCatalogsResponse"/>
+	</message>
+	<message name="FillCustomersOrdersRequestMessage">
+		<part name="parameters"
+				element="tns:FillCustomersOrders"/>
+	</message>
+	<message name="FillCustomersOrdersResponseMessage">
+		<part name="parameters"
+				element="tns:FillCustomersOrdersResponse"/>
+	</message>
+	<message name="FillCustomersPaymentsRequestMessage">
+		<part name="parameters"
+				element="tns:FillCustomersPayments"/>
+	</message>
+	<message name="FillCustomersPaymentsResponseMessage">
+		<part name="parameters"
+				element="tns:FillCustomersPaymentsResponse"/>
+	</message>
+	<message name="FillJobTargetsRequestMessage">
+		<part name="parameters"
+				element="tns:FillJobTargets"/>
+	</message>
+	<message name="FillJobTargetsResponseMessage">
+		<part name="parameters"
+				element="tns:FillJobTargetsResponse"/>
+	</message>
+	<message name="FillPushNotificationsSubscriberIDRequestMessage">
+		<part name="parameters"
+				element="tns:FillPushNotificationsSubscriberID"/>
+	</message>
+	<message name="FillPushNotificationsSubscriberIDResponseMessage">
+		<part name="parameters"
+				element="tns:FillPushNotificationsSubscriberIDResponse"/>
+	</message>
+	<message name="GetJobTargetsRequestMessage">
+		<part name="parameters"
+				element="tns:GetJobTargets"/>
+	</message>
+	<message name="GetJobTargetsResponseMessage">
+		<part name="parameters"
+				element="tns:GetJobTargetsResponse"/>
+	</message>
+	<message name="GetCatalogsRequestMessage">
+		<part name="parameters"
+				element="tns:GetCatalogs"/>
+	</message>
+	<message name="GetCatalogsResponseMessage">
+		<part name="parameters"
+				element="tns:GetCatalogsResponse"/>
+	</message>
+	<message name="GetCustomersRequestMessage">
+		<part name="parameters"
+				element="tns:GetCustomers"/>
+	</message>
+	<message name="GetCustomersResponseMessage">
+		<part name="parameters"
+				element="tns:GetCustomersResponse"/>
+	</message>
+	<message name="GetOddmentsRequestMessage">
+		<part name="parameters"
+				element="tns:GetOddments"/>
+	</message>
+	<message name="GetOddmentsResponseMessage">
+		<part name="parameters"
+				element="tns:GetOddmentsResponse"/>
+	</message>
+	<message name="GetPriceListRequestMessage">
+		<part name="parameters"
+				element="tns:GetPriceList"/>
+	</message>
+	<message name="GetPriceListResponseMessage">
+		<part name="parameters"
+				element="tns:GetPriceListResponse"/>
+	</message>
+	<message name="GetSettingsRequestMessage">
+		<part name="parameters"
+				element="tns:GetSettings"/>
+	</message>
+	<message name="GetSettingsResponseMessage">
+		<part name="parameters"
+				element="tns:GetSettingsResponse"/>
+	</message>
+	<message name="GetStatusCustomersOrdersRequestMessage">
+		<part name="parameters"
+				element="tns:GetStatusCustomersOrders"/>
+	</message>
+	<message name="GetStatusCustomersOrdersResponseMessage">
+		<part name="parameters"
+				element="tns:GetStatusCustomersOrdersResponse"/>
+	</message>
+	<message name="StartExchangeRequestMessage">
+		<part name="parameters"
+				element="tns:StartExchange"/>
+	</message>
+	<message name="StartExchangeResponseMessage">
+		<part name="parameters"
+				element="tns:StartExchangeResponse"/>
+	</message>
+	<message name="FillRequestsToReturnRequestMessage">
+		<part name="parameters"
+				element="tns:FillRequestsToReturn"/>
+	</message>
+	<message name="FillRequestsToReturnResponseMessage">
+		<part name="parameters"
+				element="tns:FillRequestsToReturnResponse"/>
+	</message>
+	<message name="GetDocumentsStatusRequestMessage">
+		<part name="parameters"
+				element="tns:GetDocumentsStatus"/>
+	</message>
+	<message name="GetDocumentsStatusResponseMessage">
+		<part name="parameters"
+				element="tns:GetDocumentsStatusResponse"/>
+	</message>
+	<portType name="CustomerOrdersExchangePortType">
+		<operation name="FillCatalogs">
+			<input message="tns:FillCatalogsRequestMessage"/>
+			<output message="tns:FillCatalogsResponseMessage"/>
+		</operation>
+		<operation name="FillCustomersOrders">
+			<input message="tns:FillCustomersOrdersRequestMessage"/>
+			<output message="tns:FillCustomersOrdersResponseMessage"/>
+		</operation>
+		<operation name="FillCustomersPayments">
+			<input message="tns:FillCustomersPaymentsRequestMessage"/>
+			<output message="tns:FillCustomersPaymentsResponseMessage"/>
+		</operation>
+		<operation name="FillJobTargets">
+			<input message="tns:FillJobTargetsRequestMessage"/>
+			<output message="tns:FillJobTargetsResponseMessage"/>
+		</operation>
+		<operation name="FillPushNotificationsSubscriberID">
+			<input message="tns:FillPushNotificationsSubscriberIDRequestMessage"/>
+			<output message="tns:FillPushNotificationsSubscriberIDResponseMessage"/>
+		</operation>
+		<operation name="GetJobTargets">
+			<input message="tns:GetJobTargetsRequestMessage"/>
+			<output message="tns:GetJobTargetsResponseMessage"/>
+		</operation>
+		<operation name="GetCatalogs">
+			<input message="tns:GetCatalogsRequestMessage"/>
+			<output message="tns:GetCatalogsResponseMessage"/>
+		</operation>
+		<operation name="GetCustomers">
+			<input message="tns:GetCustomersRequestMessage"/>
+			<output message="tns:GetCustomersResponseMessage"/>
+		</operation>
+		<operation name="GetOddments">
+			<input message="tns:GetOddmentsRequestMessage"/>
+			<output message="tns:GetOddmentsResponseMessage"/>
+		</operation>
+		<operation name="GetPriceList">
+			<input message="tns:GetPriceListRequestMessage"/>
+			<output message="tns:GetPriceListResponseMessage"/>
+		</operation>
+		<operation name="GetSettings">
+			<input message="tns:GetSettingsRequestMessage"/>
+			<output message="tns:GetSettingsResponseMessage"/>
+		</operation>
+		<operation name="GetStatusCustomersOrders">
+			<input message="tns:GetStatusCustomersOrdersRequestMessage"/>
+			<output message="tns:GetStatusCustomersOrdersResponseMessage"/>
+		</operation>
+		<operation name="StartExchange">
+			<input message="tns:StartExchangeRequestMessage"/>
+			<output message="tns:StartExchangeResponseMessage"/>
+		</operation>
+		<operation name="FillRequestsToReturn">
+			<input message="tns:FillRequestsToReturnRequestMessage"/>
+			<output message="tns:FillRequestsToReturnResponseMessage"/>
+		</operation>
+		<operation name="GetDocumentsStatus">
+			<input message="tns:GetDocumentsStatusRequestMessage"/>
+			<output message="tns:GetDocumentsStatusResponseMessage"/>
+		</operation>
+	</portType>
+	<binding name="CustomerOrdersExchangeSoapBinding"
+			type="tns:CustomerOrdersExchangePortType">
+		<soapbind:binding style="document"
+				transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="FillCatalogs">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillCatalogs"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillCustomersOrders">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillCustomersOrders"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillCustomersPayments">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillCustomersPayments"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillJobTargets">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillJobTargets"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillPushNotificationsSubscriberID">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillPushNotificationsSubscriberID"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetJobTargets">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetJobTargets"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetCatalogs">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetCatalogs"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetCustomers">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetCustomers"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetOddments">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetOddments"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetPriceList">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetPriceList"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetSettings">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetSettings"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetStatusCustomersOrders">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetStatusCustomersOrders"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="StartExchange">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:StartExchange"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillRequestsToReturn">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillRequestsToReturn"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetDocumentsStatus">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetDocumentsStatus"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<binding name="CustomerOrdersExchangeSoap12Binding"
+			type="tns:CustomerOrdersExchangePortType">
+		<soap12bind:binding style="document"
+				transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="FillCatalogs">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillCatalogs"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillCustomersOrders">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillCustomersOrders"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillCustomersPayments">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillCustomersPayments"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillJobTargets">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillJobTargets"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillPushNotificationsSubscriberID">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillPushNotificationsSubscriberID"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetJobTargets">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetJobTargets"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetCatalogs">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetCatalogs"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetCustomers">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetCustomers"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetOddments">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetOddments"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetPriceList">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetPriceList"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetSettings">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetSettings"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetStatusCustomersOrders">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetStatusCustomersOrders"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="StartExchange">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:StartExchange"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FillRequestsToReturn">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:FillRequestsToReturn"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetDocumentsStatus">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/CustomerOrders/Exchange#CustomerOrdersExchange:GetDocumentsStatus"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<service name="CustomerOrdersExchange">
+		<port name="CustomerOrdersExchangeSoap"
+				binding="tns:CustomerOrdersExchangeSoapBinding">
+			<documentation> 
+				<wsi:Claim xmlns:wsi="http://ws-i.org/schemas/conformanceClaim/"
+						conformsTo="http://ws-i.org/profiles/basic/1.1"/>
+			</documentation>
+			<soapbind:address location="http://1c83.centr-san.ru/IS/ws/CustomerOrdersExchange.1cws"/>
+		</port>
+		<port name="CustomerOrdersExchangeSoap12"
+				binding="tns:CustomerOrdersExchangeSoap12Binding">
+			<soap12bind:address location="http://1c83.centr-san.ru/IS/ws/CustomerOrdersExchange.1cws"/>
+		</port>
+	</service>
+</definitions>

@@ -1,4 +1,4 @@
--- name: create_tables2#
+-- name: create_tables_uploads#
 create table if not exists uploads (
 	id INTEGER primary key,
 	url text,

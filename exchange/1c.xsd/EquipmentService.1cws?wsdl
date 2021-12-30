@@ -1,0 +1,3294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+		xmlns:soap12bind="http://schemas.xmlsoap.org/wsdl/soap12/"
+		xmlns:soapbind="http://schemas.xmlsoap.org/wsdl/soap/"
+		xmlns:tns="http://www.1c.ru/EquipmentService"
+		xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"
+		xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+		xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+		xmlns:xsd1="http://v8.1c.ru/8.1/data/core"
+		xmlns:xsd2="http://www.1c.ru/EquipmentService"
+		xmlns:xsd3="http://www.1c.ru/EquipmentService/1.0.0.6"
+		xmlns:xsd4="http://www.1c.ru/EquipmentService/1.0.0.7"
+		xmlns:xsd5="http://www.1c.ru/EquipmentService/2.0.0.3"
+		name="EquipmentService"
+		targetNamespace="http://www.1c.ru/EquipmentService">
+	<types>
+		<xs:schema xmlns:ns1="http://v8.1c.ru/8.1/data/core"
+				xmlns:tns="http://www.1c.ru/EquipmentService/1.0.0.7"
+				xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				targetNamespace="http://www.1c.ru/EquipmentService/1.0.0.7"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+			<xs:simpleType name="CodeType">
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="36"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DecimalType">
+				<xs:restriction base="xs:decimal"/>
+			</xs:simpleType>
+			<xs:complexType name="DocTypes">
+				<xs:sequence>
+					<xs:element name="RecordDocType"
+							type="tns:ТипыДокументовЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="IntegerType">
+				<xs:restriction base="xs:integer">
+					<xs:minInclusive value="0"/>
+					<xs:fractionDigits value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="MoneyType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="2"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="NameType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="PaymentType">
+				<xs:restriction base="xs:decimal">
+					<xs:minInclusive value="0"/>
+					<xs:maxInclusive value="99"/>
+					<xs:fractionDigits value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="PostDocsResponse">
+				<xs:sequence>
+					<xs:element name="Succeeded"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="tns:StringType"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="PriceCheckerReport">
+				<xs:sequence>
+					<xs:element name="PriceCheckerReport"
+							type="tns:ОтчетОЦенниках"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+			</xs:complexType>
+			<xs:complexType name="PriceList">
+				<xs:sequence>
+					<xs:element name="Groups"
+							type="tns:ГруппыТоваров"
+							minOccurs="0"/>
+					<xs:element name="Goods"
+							type="tns:Товары"
+							minOccurs="0"/>
+					<xs:element name="Extensions"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+				<xs:attribute name="FullLoad"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="PackageNumber"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="PackageTotalNumber"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="PriceListPackage">
+				<xs:sequence>
+					<xs:element name="Succeeded"
+							type="xs:boolean"/>
+					<xs:element name="PriceList"
+							type="tns:PriceList"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ProcessedType">
+				<xs:restriction base="xs:dateTime"/>
+			</xs:simpleType>
+			<xs:simpleType name="QuantityType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="3"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="SalesReports">
+				<xs:sequence>
+					<xs:element name="Report"
+							type="tns:ОтчетОПродажах"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Settings">
+				<xs:sequence>
+					<xs:element name="CompanyName"
+							type="tns:NameType"
+							minOccurs="0"/>
+					<xs:element name="Taxation"
+							type="tns:Taxation"
+							minOccurs="0"/>
+					<xs:element name="UseDiscounts"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="UseBankingCard"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="INN"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="PaymentKinds"
+							type="tns:ВидыОплаты"
+							minOccurs="0"/>
+					<xs:element name="Taxes"
+							type="tns:Налоги"
+							minOccurs="0"/>
+					<xs:element name="TaxRateCombinations"
+							type="tns:КомбинацииНалогов"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:simpleType name="StringID">
+				<xs:restriction base="xs:string">
+					<xs:minLength value="1"/>
+					<xs:maxLength value="36"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="StringType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="Taxation">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Общая"/>
+					<xs:enumeration value="Упрощенная"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="UUIDType">
+				<xs:restriction base="ns1:UUID"/>
+			</xs:simpleType>
+			<xs:complexType name="ВидыОплаты">
+				<xs:sequence>
+					<xs:element name="RecordKind"
+							type="tns:ВидыОплатыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ВидыОплатыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="PaymentType"
+						type="tns:PaymentType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ГруппыТоваров">
+				<xs:sequence>
+					<xs:element name="RecordGroup"
+							type="tns:ГруппыТоваровЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ГруппыТоваровЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="GroupCode"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ДопСведения">
+				<xs:sequence>
+					<xs:element name="RecordExtension"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ДопСведенияЗапись">
+				<xs:attribute name="Code"
+						use="required"/>
+				<xs:attribute name="Name"
+						use="required"/>
+				<xs:attribute name="Value"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						use="required"/>
+				<xs:attribute name="Price"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+			</xs:complexType>
+			<xs:complexType name="КомбинацииНалогов">
+				<xs:sequence>
+					<xs:element name="RecordTaxRateCombination"
+							type="tns:КомбинацииНалоговЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="КомбинацииНалоговЗапись">
+				<xs:sequence>
+					<xs:element name="CombinationTaxRates"
+							type="tns:СтавкиКомбинаций"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Налоги">
+				<xs:sequence>
+					<xs:element name="RecordTax"
+							type="tns:НалогиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="НалогиЗапись">
+				<xs:sequence>
+					<xs:element name="TaxRates"
+							type="tns:СтавкиНалогов"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажах">
+				<xs:sequence>
+					<xs:element name="Goods"
+							type="tns:ОтчетОПродажахТовары"/>
+					<xs:element name="Payments"
+							type="tns:ОтчетОПродажахОплаты"/>
+					<xs:element name="AlcoholTareOpening"
+							type="tns:ОтчетОПродажахВскрытияТары"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="SessionNumber"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="DateOpen"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="DateClose"
+						type="xs:dateTime"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахВскрытияТары">
+				<xs:sequence>
+					<xs:element name="RecordAlcoholTareOpening"
+							type="tns:ОтчетОПродажахВскрытияТарыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахВскрытияТарыЗапись">
+				<xs:attribute name="Date"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="AlcoholExciseStamp"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахОплаты">
+				<xs:sequence>
+					<xs:element name="RecordPayment"
+							type="tns:ОтчетОПродажахОплатыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахОплатыЗапись">
+				<xs:attribute name="PaymentType"
+						type="tns:PaymentType"
+						use="required"/>
+				<xs:attribute name="Amount"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="CodePaymentKind"
+						type="tns:CodeType"/>
+				<xs:attribute name="Canceled"
+						type="xs:boolean"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахТовары">
+				<xs:sequence>
+					<xs:element name="RecordGood"
+							type="tns:ОтчетОПродажахТоварыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахТоварыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Amount"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Canceled"
+						type="xs:boolean"/>
+				<xs:attribute name="AlcoholExciseStamp"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОЦенниках">
+				<xs:sequence>
+					<xs:element name="PriceCheckerReportRecord"
+							type="tns:ОтчетОЦенникахЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОЦенникахЗапись">
+				<xs:attribute name="SKU"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Barcode"
+						type="tns:CodeType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="СписокСтавокЗапись">
+				<xs:attribute name="TaxCode"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="TaxRateCode"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="СтавкиКомбинаций">
+				<xs:sequence>
+					<xs:element name="RecordCombinationTaxRate"
+							type="tns:СписокСтавокЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="СтавкиНалогов">
+				<xs:sequence>
+					<xs:element name="RecordTaxRate"
+							type="tns:СтавкиНалоговЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="СтавкиНалоговЗапись">
+				<xs:attribute name="Code"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="Text"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Value"
+						type="tns:MoneyType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ТипыДокументовЗапись">
+				<xs:attribute name="DocType"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="CanGet"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="CanPost"
+						type="xs:boolean"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Товары">
+				<xs:sequence>
+					<xs:element name="RecordGood"
+							type="tns:ТоварыЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ТоварыЗапись">
+				<xs:sequence>
+					<xs:element name="Characteristic"
+							type="tns:Характеристики"
+							minOccurs="0"/>
+					<xs:element name="Packing"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="GroupCode"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Article"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="UnitOfMeasurement"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="Tax"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="IsWeightGoods"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="tns:StringType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Service"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="HavingCharacteristic"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="HavingPacking"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="TaxCode"
+						type="tns:IntegerType"/>
+				<xs:attribute name="Alcohol"
+						type="xs:boolean"/>
+				<xs:attribute name="AlcoholExcisable"
+						type="xs:boolean"/>
+				<xs:attribute name="AlcoholKindCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="AlcoholContainerSize"
+						type="tns:QuantityType"/>
+				<xs:attribute name="AlcoholStrength"
+						type="tns:QuantityType"/>
+				<xs:attribute name="VendorINNCode"
+						type="tns:StringType"/>
+				<xs:attribute name="VendorKPPCode"
+						type="tns:StringType"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Упаковки">
+				<xs:sequence>
+					<xs:element name="RecordPacking"
+							type="tns:УпаковкиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="УпаковкиЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Coefficient"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="tns:StringType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="Характеристики">
+				<xs:sequence>
+					<xs:element name="RecordCharacteristic"
+							type="tns:ХарактеристикиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ХарактеристикиЗапись">
+				<xs:sequence>
+					<xs:element name="Packing"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="tns:StringType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="HavingPacking"
+						type="xs:boolean"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"
+						use="required"/>
+			</xs:complexType>
+		</xs:schema>
+		<xs:schema xmlns:ns1="http://v8.1c.ru/8.1/data/core"
+				xmlns:tns="http://www.1c.ru/EquipmentService/1.0.0.6"
+				xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				targetNamespace="http://www.1c.ru/EquipmentService/1.0.0.6"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+			<xs:simpleType name="CodeType">
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="36"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DecimalType">
+				<xs:restriction base="xs:decimal"/>
+			</xs:simpleType>
+			<xs:complexType name="DocTypes">
+				<xs:sequence>
+					<xs:element name="RecordDocType"
+							type="tns:ТипыДокументовЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="IntegerType">
+				<xs:restriction base="xs:integer">
+					<xs:minInclusive value="0"/>
+					<xs:fractionDigits value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="MoneyType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="2"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="NameType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="PaymentType">
+				<xs:restriction base="xs:decimal">
+					<xs:minInclusive value="0"/>
+					<xs:maxInclusive value="99"/>
+					<xs:fractionDigits value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="PostDocsResponse">
+				<xs:sequence>
+					<xs:element name="Succeeded"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="tns:StringType"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="PriceList">
+				<xs:sequence>
+					<xs:element name="Groups"
+							type="tns:ГруппыТоваров"
+							minOccurs="0"/>
+					<xs:element name="Goods"
+							type="tns:Товары"
+							minOccurs="0"/>
+					<xs:element name="Extensions"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+				<xs:attribute name="FullLoad"
+						type="xs:boolean"/>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="PackageNumber"
+						type="tns:IntegerType"/>
+				<xs:attribute name="PackageTotalNumber"
+						type="tns:IntegerType"/>
+			</xs:complexType>
+			<xs:complexType name="PriceListPackage">
+				<xs:sequence>
+					<xs:element name="Succeeded"
+							type="xs:boolean"/>
+					<xs:element name="PriceList"
+							type="tns:PriceList"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ProcessedType">
+				<xs:restriction base="xs:dateTime"/>
+			</xs:simpleType>
+			<xs:simpleType name="QuantityType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="3"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="SalesReports">
+				<xs:sequence>
+					<xs:element name="Report"
+							type="tns:ОтчетОПродажах"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Settings">
+				<xs:sequence>
+					<xs:element name="CompanyName"
+							type="tns:NameType"
+							minOccurs="0"/>
+					<xs:element name="Taxation"
+							type="tns:Taxation"
+							minOccurs="0"/>
+					<xs:element name="UseDiscounts"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="UseBankingCard"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="INN"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="PaymentKinds"
+							type="tns:ВидыОплаты"
+							minOccurs="0"/>
+					<xs:element name="Taxes"
+							type="tns:Налоги"
+							minOccurs="0"/>
+					<xs:element name="TaxRateCombinations"
+							type="tns:КомбинацииНалогов"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:simpleType name="StringID">
+				<xs:restriction base="xs:string">
+					<xs:minLength value="1"/>
+					<xs:maxLength value="36"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="StringType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="Taxation">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Общая"/>
+					<xs:enumeration value="Упрощенная"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="UUIDType">
+				<xs:restriction base="ns1:UUID"/>
+			</xs:simpleType>
+			<xs:complexType name="ВидыОплаты">
+				<xs:sequence>
+					<xs:element name="RecordKind"
+							type="tns:ВидыОплатыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ВидыОплатыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="PaymentType"
+						type="tns:PaymentType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ГруппыТоваров">
+				<xs:sequence>
+					<xs:element name="RecordGroup"
+							type="tns:ГруппыТоваровЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ГруппыТоваровЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="GroupCode"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ДопСведения">
+				<xs:sequence>
+					<xs:element name="RecordExtension"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ДопСведенияЗапись">
+				<xs:attribute name="Code"
+						use="required"/>
+				<xs:attribute name="Name"
+						use="required"/>
+				<xs:attribute name="Value"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						use="required"/>
+				<xs:attribute name="Price"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+			</xs:complexType>
+			<xs:complexType name="КомбинацииНалогов">
+				<xs:sequence>
+					<xs:element name="RecordTaxRateCombination"
+							type="tns:КомбинацииНалоговЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="КомбинацииНалоговЗапись">
+				<xs:sequence>
+					<xs:element name="CombinationTaxRates"
+							type="tns:СтавкиКомбинаций"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Налоги">
+				<xs:sequence>
+					<xs:element name="RecordTax"
+							type="tns:НалогиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="НалогиЗапись">
+				<xs:sequence>
+					<xs:element name="TaxRates"
+							type="tns:СтавкиНалогов"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажах">
+				<xs:sequence>
+					<xs:element name="Goods"
+							type="tns:ОтчетОПродажахТовары"/>
+					<xs:element name="Payments"
+							type="tns:ОтчетОПродажахОплаты"/>
+					<xs:element name="AlcoholTareOpening"
+							type="tns:ОтчетОПродажахВскрытияТары"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="SessionNumber"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="DateOpen"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="DateClose"
+						type="xs:dateTime"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахВскрытияТары">
+				<xs:sequence>
+					<xs:element name="RecordAlcoholTareOpening"
+							type="tns:ОтчетОПродажахВскрытияТарыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахВскрытияТарыЗапись">
+				<xs:attribute name="Date"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="AlcoholExciseStamp"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахОплаты">
+				<xs:sequence>
+					<xs:element name="RecordPayment"
+							type="tns:ОтчетОПродажахОплатыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахОплатыЗапись">
+				<xs:attribute name="PaymentType"
+						type="tns:PaymentType"
+						use="required"/>
+				<xs:attribute name="Amount"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="CodePaymentKind"
+						type="tns:CodeType"/>
+				<xs:attribute name="Canceled"
+						type="xs:boolean"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахТовары">
+				<xs:sequence>
+					<xs:element name="RecordGood"
+							type="tns:ОтчетОПродажахТоварыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахТоварыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Amount"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Canceled"
+						type="xs:boolean"/>
+				<xs:attribute name="AlcoholExciseStamp"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="СписокСтавокЗапись">
+				<xs:attribute name="TaxCode"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="TaxRateCode"
+						type="tns:IntegerType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="СтавкиКомбинаций">
+				<xs:sequence>
+					<xs:element name="RecordCombinationTaxRate"
+							type="tns:СписокСтавокЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="СтавкиНалогов">
+				<xs:sequence>
+					<xs:element name="RecordTaxRate"
+							type="tns:СтавкиНалоговЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="СтавкиНалоговЗапись">
+				<xs:attribute name="Code"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="Text"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Value"
+						type="tns:MoneyType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ТипыДокументовЗапись">
+				<xs:attribute name="DocType"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="CanGet"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="CanPost"
+						type="xs:boolean"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Товары">
+				<xs:sequence>
+					<xs:element name="RecordGood"
+							type="tns:ТоварыЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ТоварыЗапись">
+				<xs:sequence>
+					<xs:element name="Characteristic"
+							type="tns:Характеристики"
+							minOccurs="0"/>
+					<xs:element name="Packing"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="GroupCode"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Article"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="UnitOfMeasurement"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="Tax"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="IsWeightGoods"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="tns:StringType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Service"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="HavingCharacteristic"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="HavingPacking"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="TaxCode"
+						type="tns:IntegerType"/>
+				<xs:attribute name="Alcohol"
+						type="xs:boolean"/>
+				<xs:attribute name="AlcoholExcisable"
+						type="xs:boolean"/>
+				<xs:attribute name="AlcoholKindCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="AlcoholContainerSize"
+						type="tns:QuantityType"/>
+				<xs:attribute name="AlcoholStrength"
+						type="tns:QuantityType"/>
+				<xs:attribute name="VendorINNCode"
+						type="tns:StringType"/>
+				<xs:attribute name="VendorKPPCode"
+						type="tns:StringType"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Упаковки">
+				<xs:sequence>
+					<xs:element name="RecordPacking"
+							type="tns:УпаковкиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="УпаковкиЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Coefficient"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="tns:StringType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="Характеристики">
+				<xs:sequence>
+					<xs:element name="RecordCharacteristic"
+							type="tns:ХарактеристикиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ХарактеристикиЗапись">
+				<xs:sequence>
+					<xs:element name="Packing"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="tns:StringType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="HavingPacking"
+						type="xs:boolean"/>
+				<xs:attribute name="ID"
+						type="tns:UUIDType"
+						use="required"/>
+			</xs:complexType>
+		</xs:schema>
+		<xs:schema xmlns:ns1="http://v8.1c.ru/8.1/data/core"
+				xmlns:tns="http://www.1c.ru/EquipmentService/2.0.0.3"
+				xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				targetNamespace="http://www.1c.ru/EquipmentService/2.0.0.3"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+			<xs:complexType name="AlcoholTareOpenings">
+				<xs:sequence>
+					<xs:element name="AlcoholTareOpening"
+							type="tns:ВскрытиеАлкогольнойТары"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="CodeType">
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="36"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="DecimalType">
+				<xs:restriction base="xs:decimal"/>
+			</xs:simpleType>
+			<xs:simpleType name="DocType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Check"/>
+					<xs:enumeration value="Order"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="DocTypes">
+				<xs:sequence>
+					<xs:element name="RecordDocType"
+							type="tns:ТипыДокументовЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ExportData">
+				<xs:sequence>
+					<xs:element name="Settings"
+							type="tns:Settings"
+							minOccurs="0"/>
+					<xs:element name="PriceList"
+							type="tns:PriceList"
+							minOccurs="0"/>
+					<xs:element name="Orders"
+							type="tns:Orders"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+			</xs:complexType>
+			<xs:complexType name="ImportData">
+				<xs:sequence>
+					<xs:element name="SaleReports"
+							type="tns:SaleReports"
+							minOccurs="0"/>
+					<xs:element name="AlcoholTareOpenings"
+							type="tns:AlcoholTareOpenings"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="FormatVersion"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+			</xs:complexType>
+			<xs:simpleType name="IntegerType">
+				<xs:restriction base="xs:integer">
+					<xs:minInclusive value="0"/>
+					<xs:fractionDigits value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="MoneyType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="2"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="MovementType">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Income"/>
+					<xs:enumeration value="Outcome"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="NameType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="OrderStatus">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="НеCогласован"/>
+					<xs:enumeration value="Согласован"/>
+					<xs:enumeration value="Отменен"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Orders">
+				<xs:sequence>
+					<xs:element name="Order"
+							type="tns:Заказ"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="PaymentType">
+				<xs:restriction base="xs:decimal">
+					<xs:minInclusive value="0"/>
+					<xs:maxInclusive value="99"/>
+					<xs:fractionDigits value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="PostDocsResponse">
+				<xs:sequence>
+					<xs:element name="IsSuccess"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="tns:StringType"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="PriceCheckerReports">
+				<xs:sequence>
+					<xs:element name="PriceCheckerReport"
+							type="tns:ОтчетОЦенниках"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="PriceList">
+				<xs:sequence>
+					<xs:element name="Groups"
+							type="tns:ГруппыТоваров"
+							minOccurs="0"/>
+					<xs:element name="Units"
+							type="tns:ЕдиницыИзмерения"
+							minOccurs="0"/>
+					<xs:element name="AgentsData"
+							type="tns:ДанныеАгентов"
+							minOccurs="0"/>
+					<xs:element name="VendorsData"
+							type="tns:ДанныеПоставщиков"
+							minOccurs="0"/>
+					<xs:element name="Goods"
+							type="tns:Товары"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="FullExport"
+						type="xs:boolean"/>
+			</xs:complexType>
+			<xs:complexType name="PriceListPackage">
+				<xs:sequence>
+					<xs:element name="IsFormed"
+							type="xs:boolean"/>
+					<xs:element name="PriceList"
+							type="tns:PriceList"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="PackageNumber"
+						type="tns:IntegerType"/>
+				<xs:attribute name="PackageTotal"
+						type="tns:IntegerType"/>
+			</xs:complexType>
+			<xs:simpleType name="ProcessedType">
+				<xs:restriction base="xs:dateTime"/>
+			</xs:simpleType>
+			<xs:simpleType name="QuantityType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="3"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="SaleReports">
+				<xs:sequence>
+					<xs:element name="SaleReport"
+							type="tns:ОтчетОПродажах"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Settings">
+				<xs:sequence>
+					<xs:element name="CompanyName"
+							type="tns:NameType"
+							minOccurs="0"/>
+					<xs:element name="StoreName"
+							type="tns:NameType"
+							minOccurs="0"/>
+					<xs:element name="TaxationSystems"
+							type="tns:СистемыНалогообложения"
+							minOccurs="0"/>
+					<xs:element name="INN"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="KPP"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="SaleAddress"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="SaleLocation"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="SenderEmail"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="AllowDiscounts"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="AllowPaymentCards"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="ElectronicPaymentOptions"
+							type="tns:ВидыЭлектроннойОплаты"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="StringID">
+				<xs:restriction base="xs:string">
+					<xs:minLength value="1"/>
+					<xs:maxLength value="36"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="StringType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="TaxRates">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="18"/>
+					<xs:enumeration value="10"/>
+					<xs:enumeration value="0"/>
+					<xs:enumeration value="none"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="UUIDType">
+				<xs:restriction base="ns1:UUID"/>
+			</xs:simpleType>
+			<xs:complexType name="АлкогольныеРеквизиты">
+				<xs:attribute name="IsExcisable"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="AlcoholKindCode"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="AlcoholContainerSize"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="AlcoholStrength"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="VendorINN"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="VendorKPP"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="IsDraught"
+						type="xs:boolean"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ВидЭлектроннойОплатыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="ElectronicPaymentType"
+						type="tns:PaymentType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ВидыЭлектроннойОплаты">
+				<xs:sequence>
+					<xs:element name="ElectronicPaymentOption"
+							type="tns:ВидЭлектроннойОплатыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ВскрытиеАлкогольнойТары">
+				<xs:sequence>
+					<xs:element name="Goods"
+							type="tns:ВскрытиеАлкогольнойТарыТовары"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Date"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="Number"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ВскрытиеАлкогольнойТарыТовар">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="AlcoholExciseStamp"
+						type="tns:StringType"/>
+				<xs:attribute name="GoodUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="CharacteristicUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="PackUUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ВскрытиеАлкогольнойТарыТовары">
+				<xs:sequence>
+					<xs:element name="Good"
+							type="tns:ВскрытиеАлкогольнойТарыТовар"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ГруппаТоваровЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"
+						use="required"/>
+				<xs:attribute name="ParentGroupCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="ParentGroupUUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ГруппыТоваров">
+				<xs:sequence>
+					<xs:element name="Group"
+							type="tns:ГруппаТоваровЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ДанныеАгентаЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="AgentType"
+						type="tns:IntegerType"/>
+				<xs:attribute name="AgentOperation"
+						type="tns:StringType"/>
+				<xs:attribute name="AgentPhone"
+						type="tns:StringType"/>
+				<xs:attribute name="PaymentProcessorPhone"
+						type="tns:StringType"/>
+				<xs:attribute name="AcquirerOperatorPhone"
+						type="tns:StringType"/>
+				<xs:attribute name="AcquirerOperatorName"
+						type="tns:StringType"/>
+				<xs:attribute name="AcquirerOperatorAddress"
+						type="tns:StringType"/>
+				<xs:attribute name="AcquirerOperatorINN"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="ДанныеАгентов">
+				<xs:sequence>
+					<xs:element name="AgentData"
+							type="tns:ДанныеАгентаЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ДанныеПоставщикаЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"
+						use="required"/>
+				<xs:attribute name="VendorPhone"
+						type="tns:StringType"/>
+				<xs:attribute name="VendorName"
+						type="tns:StringType"/>
+				<xs:attribute name="VendorINN"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="ДанныеПоставщиков">
+				<xs:sequence>
+					<xs:element name="VendorData"
+							type="tns:ДанныеПоставщикаЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ДвижениеДС">
+				<xs:attribute name="Date"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="Number"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="Type"
+						type="tns:MovementType"
+						use="required"/>
+				<xs:attribute name="Sum"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ДвиженияДС">
+				<xs:sequence>
+					<xs:element name="IncomeOutcomeCheck"
+							type="tns:ДвижениеДС"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ЕдиницаИзмеренияЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="OKEICode"
+						type="tns:CodeType"/>
+			</xs:complexType>
+			<xs:complexType name="ЕдиницыИзмерения">
+				<xs:sequence>
+					<xs:element name="Unit"
+							type="tns:ЕдиницаИзмеренияЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Заказ">
+				<xs:sequence>
+					<xs:element name="Goods"
+							type="tns:ЗаказТовары"
+							minOccurs="0"/>
+					<xs:element name="Payments"
+							type="tns:Оплаты"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Date"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="Number"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"
+						use="required"/>
+				<xs:attribute name="AddressCity"
+						type="tns:StringType"/>
+				<xs:attribute name="AddressStreet"
+						type="tns:StringType"/>
+				<xs:attribute name="AddressBuilding"
+						type="tns:StringType"/>
+				<xs:attribute name="AddressApartment"
+						type="tns:StringType"/>
+				<xs:attribute name="AddressEntrance"
+						type="tns:StringType"/>
+				<xs:attribute name="AddressFloor"
+						type="tns:StringType"/>
+				<xs:attribute name="Phone"
+						type="tns:StringType"/>
+				<xs:attribute name="Email"
+						type="tns:StringType"/>
+				<xs:attribute name="DeliveryDate"
+						type="xs:dateTime"/>
+				<xs:attribute name="Status"
+						type="tns:OrderStatus"/>
+				<xs:attribute name="Comment"
+						type="tns:StringType"/>
+				<xs:attribute name="FirstName"
+						type="tns:StringType"/>
+				<xs:attribute name="LastName"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="ЗаказТовары">
+				<xs:sequence>
+					<xs:element name="Good"
+							type="tns:ЗаказТоварыЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ЗаказТоварыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Sum"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="GoodUUID"
+						type="tns:UUIDType"
+						use="required"/>
+				<xs:attribute name="CharacteristicUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="PackUUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="Оплата">
+				<xs:attribute name="Cash"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="ElectronicPayment"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="PrePayment"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="PostPayment"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="Barter"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="ElectronicPaymentOptionCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="ElectronicPaymentOptionUUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="Оплаты">
+				<xs:sequence>
+					<xs:element name="Payment"
+							type="tns:Оплата"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажах">
+				<xs:sequence>
+					<xs:element name="Checks"
+							type="tns:Чеки"
+							minOccurs="0"/>
+					<xs:element name="IncomeOutcomeChecks"
+							type="tns:ДвиженияДС"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="ShiftNumber"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="OpeningDate"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="ClosingDate"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОЦенниках">
+				<xs:sequence>
+					<xs:element name="Goods"
+							type="tns:ОтчетОЦенникахТовары"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Date"
+						type="xs:dateTime"/>
+				<xs:attribute name="Number"
+						type="tns:StringType"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОЦенникахТовар">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Barcode"
+						type="tns:CodeType"/>
+				<xs:attribute name="GoodUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="CharacteristicUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="PackUUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОЦенникахТовары">
+				<xs:sequence>
+					<xs:element name="Good"
+							type="tns:ОтчетОЦенникахТовар"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="СистемаНалогообложенияЗапись">
+				<xs:simpleContent>
+					<xs:extension base="tns:IntegerType"/>
+				</xs:simpleContent>
+			</xs:complexType>
+			<xs:complexType name="СистемыНалогообложения">
+				<xs:sequence>
+					<xs:element name="TaxationSystem"
+							type="tns:СистемаНалогообложенияЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ТипыДокументовЗапись">
+				<xs:attribute name="DocType"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="CanGet"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="CanPost"
+						type="xs:boolean"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ТоварЗапись">
+				<xs:sequence>
+					<xs:element name="Barcodes"
+							type="tns:Штрихкоды"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="Characteristics"
+							type="tns:Характеристики"
+							minOccurs="0"/>
+					<xs:element name="Packs"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+					<xs:element name="Alcohol"
+							type="tns:АлкогольныеРеквизиты"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Balance"
+						type="tns:QuantityType"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="TaxRate"
+						type="tns:TaxRates"
+						use="required"/>
+				<xs:attribute name="CalculationSubject"
+						type="tns:DecimalType"
+						use="required"/>
+				<xs:attribute name="UnitCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="UnitUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="GroupCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="GroupUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="Article"
+						type="tns:StringType"/>
+				<xs:attribute name="Description"
+						type="tns:StringType"/>
+				<xs:attribute name="IsWeight"
+						type="xs:boolean"/>
+				<xs:attribute name="Department"
+						type="tns:DecimalType"/>
+				<xs:attribute name="AgentDataCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="AgentDataUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="VendorDataCode"
+						type="tns:CodeType"/>
+				<xs:attribute name="VendorDataUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="HasCharacteristics"
+						type="xs:boolean"/>
+				<xs:attribute name="HasPacks"
+						type="xs:boolean"/>
+				<xs:attribute name="IsAlcohol"
+						type="xs:boolean"/>
+			</xs:complexType>
+			<xs:complexType name="Товары">
+				<xs:sequence>
+					<xs:element name="Good"
+							type="tns:ТоварЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="УпаковкаЗапись">
+				<xs:sequence>
+					<xs:element name="Barcodes"
+							type="tns:Штрихкоды"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"/>
+				<xs:attribute name="UnitsPerPack"
+						type="tns:QuantityType"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Balance"
+						type="tns:QuantityType"/>
+			</xs:complexType>
+			<xs:complexType name="Упаковки">
+				<xs:sequence>
+					<xs:element name="Pack"
+							type="tns:УпаковкаЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ХарактеристикаЗапись">
+				<xs:sequence>
+					<xs:element name="Barcodes"
+							type="tns:Штрихкоды"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="Packs"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Balance"
+						type="tns:QuantityType"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="HasPacks"
+						type="xs:boolean"/>
+			</xs:complexType>
+			<xs:complexType name="Характеристики">
+				<xs:sequence>
+					<xs:element name="Characteristic"
+							type="tns:ХарактеристикаЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Чек">
+				<xs:sequence>
+					<xs:element name="Goods"
+							type="tns:ЧекТовары"
+							nillable="true"
+							minOccurs="0"/>
+					<xs:element name="Payments"
+							type="tns:Оплаты"
+							nillable="true"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Date"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="Number"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="TaxationSystem"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="OperationType"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="UUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="RefDocumentUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="RefDocumentType"
+						type="tns:DocType"/>
+			</xs:complexType>
+			<xs:complexType name="ЧекТовар">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Sum"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="TaxRate"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="PaymentMethod"
+						type="tns:IntegerType"
+						use="required"/>
+				<xs:attribute name="AlcoholExciseStamp"
+						type="tns:StringType"/>
+				<xs:attribute name="GoodUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="CharacteristicUUID"
+						type="tns:UUIDType"/>
+				<xs:attribute name="PackingUUID"
+						type="tns:UUIDType"/>
+			</xs:complexType>
+			<xs:complexType name="ЧекТовары">
+				<xs:sequence>
+					<xs:element name="Good"
+							type="tns:ЧекТовар"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Чеки">
+				<xs:sequence>
+					<xs:element name="Check"
+							type="tns:Чек"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ШтрихкодЗапись">
+				<xs:attribute name="Value"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="Type"
+						type="tns:StringType"/>
+			</xs:complexType>
+			<xs:complexType name="Штрихкоды">
+				<xs:sequence>
+					<xs:element name="Barcode"
+							type="tns:ШтрихкодЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+		</xs:schema>
+		<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				xmlns:xs1="http://www.1c.ru/EquipmentService/1.0.0.7"
+				xmlns:xs2="http://www.1c.ru/EquipmentService/1.0.0.6"
+				xmlns:xs3="http://www.1c.ru/EquipmentService/2.0.0.3"
+				xmlns:xs4="http://www.1c.ru/EquipmentService"
+				xmlns:xs5="http://v8.1c.ru/8.1/data/core"
+				targetNamespace="http://www.1c.ru/EquipmentService"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:import namespace="http://www.1c.ru/EquipmentService/1.0.0.7"/>
+			<xs:import namespace="http://www.1c.ru/EquipmentService/1.0.0.6"/>
+			<xs:import namespace="http://www.1c.ru/EquipmentService/2.0.0.3"/>
+			<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+			<xs:simpleType name="CodeType">
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="36"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="DocTypes">
+				<xs:sequence>
+					<xs:element name="RecordDocType"
+							type="tns:ТипыДокументовЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="MoneyType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="2"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="NameType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="PaymentType">
+				<xs:restriction base="xs:decimal">
+					<xs:minInclusive value="0"/>
+					<xs:maxInclusive value="99"/>
+					<xs:fractionDigits value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="PriceList">
+				<xs:sequence>
+					<xs:element name="Groups"
+							type="tns:ГруппыТоваров"
+							minOccurs="0"/>
+					<xs:element name="Goods"
+							type="tns:Товары"
+							minOccurs="0"/>
+					<xs:element name="Extensions"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+				<xs:attribute name="FullLoad"
+						type="xs:boolean"/>
+			</xs:complexType>
+			<xs:simpleType name="ProcessedType">
+				<xs:restriction base="xs:dateTime"/>
+			</xs:simpleType>
+			<xs:simpleType name="QuantityType">
+				<xs:restriction base="xs:decimal">
+					<xs:totalDigits value="15"/>
+					<xs:fractionDigits value="3"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Response">
+				<xs:sequence>
+					<xs:element name="Succeeded"
+							type="xs:boolean"/>
+					<xs:element name="Description"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="SalesReports">
+				<xs:sequence>
+					<xs:element name="Report"
+							type="tns:ОтчетОПродажах"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+			</xs:complexType>
+			<xs:complexType name="Settings">
+				<xs:sequence>
+					<xs:element name="CompanyName"
+							type="tns:NameType"
+							minOccurs="0"/>
+					<xs:element name="Taxation"
+							type="tns:Taxation"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="UseDiscounts"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="UseBankingCard"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="VATIN"
+							type="tns:StringType"
+							minOccurs="0"/>
+					<xs:element name="PaymentSorts"
+							type="tns:ВидыОплаты"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Processed"
+						type="tns:ProcessedType"/>
+			</xs:complexType>
+			<xs:simpleType name="StringType">
+				<xs:restriction base="xs:string"/>
+			</xs:simpleType>
+			<xs:simpleType name="Taxation">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Общая"/>
+					<xs:enumeration value="Упрощенная"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="ВидыОплаты">
+				<xs:sequence>
+					<xs:element name="RecordSort"
+							type="tns:ВидыОплатыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ВидыОплатыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="PaymentType"
+						type="tns:PaymentType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ГруппыТоваров">
+				<xs:sequence>
+					<xs:element name="RecordGroup"
+							type="tns:ГруппыТоваровЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ГруппыТоваровЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="GroupCode"
+						type="tns:CodeType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ДопСведения">
+				<xs:sequence>
+					<xs:element name="RecordExtension"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ДопСведенияЗапись">
+				<xs:attribute name="Code"
+						use="required"/>
+				<xs:attribute name="Name"
+						use="required"/>
+				<xs:attribute name="Value"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						use="required"/>
+				<xs:attribute name="Price"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажах">
+				<xs:sequence>
+					<xs:element name="Goods"
+							type="tns:ОтчетОПродажахТовары"/>
+					<xs:element name="Payments"
+							type="tns:ОтчетОПродажахОплаты"/>
+				</xs:sequence>
+				<xs:attribute name="SessionNumber"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="DateOpen"
+						type="xs:dateTime"
+						use="required"/>
+				<xs:attribute name="DateClose"
+						type="xs:dateTime"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахОплаты">
+				<xs:sequence>
+					<xs:element name="RecordPayment"
+							type="tns:ОтчетОПродажахОплатыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахОплатыЗапись">
+				<xs:attribute name="PaymentType"
+						type="tns:PaymentType"
+						use="required"/>
+				<xs:attribute name="Amount"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="CodePaymentSort"
+						type="tns:CodeType"/>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахТовары">
+				<xs:sequence>
+					<xs:element name="RecordGood"
+							type="tns:ОтчетОПродажахТоварыЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ОтчетОПродажахТоварыЗапись">
+				<xs:attribute name="Code"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Quantity"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Amount"
+						type="tns:MoneyType"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="ТипыДокументовЗапись">
+				<xs:attribute name="DocType"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="CanGet"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="CanPost"
+						type="xs:boolean"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Товары">
+				<xs:sequence>
+					<xs:element name="RecordGood"
+							type="tns:ТоварыЗапись"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ТоварыЗапись">
+				<xs:sequence>
+					<xs:element name="Characteristic"
+							type="tns:Характеристики"
+							minOccurs="0"/>
+					<xs:element name="Packing"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"
+						type="tns:CodeType"/>
+				<xs:attribute name="GroupCode"
+						type="tns:CodeType"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Article"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="UnitOfMeasurement"
+						type="tns:StringType"
+						use="required"/>
+				<xs:attribute name="Tax"
+						type="xs:decimal"
+						use="required"/>
+				<xs:attribute name="IsWeightGoods"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="tns:StringType"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Service"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="HavingCharacteristic"
+						type="xs:boolean"
+						use="required"/>
+				<xs:attribute name="HavingPacking"
+						type="xs:boolean"
+						use="required"/>
+			</xs:complexType>
+			<xs:complexType name="Упаковки">
+				<xs:sequence>
+					<xs:element name="RecordPacking"
+							type="tns:УпаковкиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="УпаковкиЗапись">
+				<xs:attribute name="Code"
+						use="required"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="Coefficient"
+						type="tns:QuantityType"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="xs:string"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"
+						use="required"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+			</xs:complexType>
+			<xs:complexType name="Характеристики">
+				<xs:sequence>
+					<xs:element name="RecordCharacteristic"
+							type="tns:ХарактеристикиЗапись"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ХарактеристикиЗапись">
+				<xs:sequence>
+					<xs:element name="Packing"
+							type="tns:Упаковки"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="Code"/>
+				<xs:attribute name="Name"
+						type="tns:NameType"
+						use="required"/>
+				<xs:attribute name="BarCode"
+						type="xs:string"/>
+				<xs:attribute name="Price"
+						type="tns:MoneyType"/>
+				<xs:attribute name="Remainder"
+						type="tns:QuantityType"/>
+				<xs:attribute name="HavingPacking"
+						type="xs:boolean"/>
+			</xs:complexType>
+			<xs:element name="Connect">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs2:StringID"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="ConnectResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:boolean"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetDocs">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs:string"/>
+						<xs:element name="DocType"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetDocsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetDocTypes">
+				<xs:complexType>
+					<xs:sequence/>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetDocTypesResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetGood">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs:string"/>
+						<xs:element name="Barcode"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetGoodResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetPriceList">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs2:StringID"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetPriceListResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetPriceListPackage">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs2:StringID"/>
+						<xs:element name="TransferID"
+								type="xs2:StringID"/>
+						<xs:element name="Restart"
+								type="xs:boolean"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetPriceListPackageResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSettings">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs2:StringID"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetSettingsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetVersion">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs2:StringID"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="GetVersionResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:int"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PostDocs">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs2:StringID"/>
+						<xs:element name="DocType"
+								type="xs:string"/>
+						<xs:element name="Document"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PostDocsResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PreparePriceList">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DeviceID"
+								type="xs2:StringID"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PreparePriceListResponse">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return"
+								type="xs2:StringID"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+		<xs:schema xmlns:tns="http://v8.1c.ru/8.1/data/core"
+				xmlns:xs="http://www.w3.org/2001/XMLSchema"
+				targetNamespace="http://v8.1c.ru/8.1/data/core"
+				attributeFormDefault="unqualified"
+				elementFormDefault="qualified">
+			<xs:simpleType name="AllowedLength">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Fixed"/>
+					<xs:enumeration value="Variable"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="AllowedSign">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Any"/>
+					<xs:enumeration value="Nonnegative"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Array">
+				<xs:sequence>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="BinaryDataQualifiers">
+				<xs:sequence>
+					<xs:element name="Length"
+							type="xs:decimal"/>
+					<xs:element name="AllowedLength"
+							type="tns:AllowedLength"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="CompositeID">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="-?[0-9]+(:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="DataFillError">
+				<xs:sequence>
+					<xs:element name="Data"
+							type="xs:string"/>
+					<xs:element name="DataDescr"
+							type="xs:string"/>
+					<xs:element name="Text"
+							type="xs:string"/>
+					<xs:element name="Status"
+							type="tns:FillCheckErrorStatus"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="DataFillErrors">
+				<xs:sequence>
+					<xs:element name="item"
+							type="tns:DataFillError"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="DateFractions">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Date"/>
+					<xs:enumeration value="Time"/>
+					<xs:enumeration value="DateTime"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="DateQualifiers">
+				<xs:sequence>
+					<xs:element name="DateFractions"
+							type="tns:DateFractions"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ErrorCategory">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="AccessViolation"/>
+					<xs:enumeration value="LocalFileAccessError"/>
+					<xs:enumeration value="NetworkError"/>
+					<xs:enumeration value="PrinterError"/>
+					<xs:enumeration value="ScriptCompileError"/>
+					<xs:enumeration value="ScriptRuntimeError"/>
+					<xs:enumeration value="ScriptUseError"/>
+					<xs:enumeration value="ExceptionRaisedFromScript"/>
+					<xs:enumeration value="CollaborationSystemError"/>
+					<xs:enumeration value="DataCompositionSettingsError"/>
+					<xs:enumeration value="SessionError"/>
+					<xs:enumeration value="StoredDataError"/>
+					<xs:enumeration value="FullTextSearchError"/>
+					<xs:enumeration value="ExternalDataSourceError"/>
+					<xs:enumeration value="GotoURLError"/>
+					<xs:enumeration value="OtherError"/>
+					<xs:enumeration value="AllErrors"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Exception">
+				<xs:complexContent>
+					<xs:extension base="tns:GenericException">
+						<xs:sequence>
+							<xs:element name="data"
+									type="xs:base64Binary"
+									minOccurs="0"/>
+						</xs:sequence>
+					</xs:extension>
+				</xs:complexContent>
+			</xs:complexType>
+			<xs:simpleType name="FileDragMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="AsFile"/>
+					<xs:enumeration value="AsFileRef"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="FillCheckErrorStatus">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Error"/>
+					<xs:enumeration value="Warning"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:simpleType name="FillChecking">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="DontCheck"/>
+					<xs:enumeration value="ShowError"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="FixedArray">
+				<xs:sequence>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="FixedMap">
+				<xs:sequence>
+					<xs:element name="pair"
+							type="tns:KeyAndValue"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="FixedStructure">
+				<xs:sequence>
+					<xs:element name="Property"
+							minOccurs="0"
+							maxOccurs="unbounded">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="Value"
+										nillable="true"/>
+							</xs:sequence>
+							<xs:attribute name="name"
+									type="xs:NMTOKEN"
+									use="required"/>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="GenericException"
+					abstract="true">
+				<xs:sequence>
+					<xs:element name="descr"
+							type="xs:string"/>
+					<xs:element name="inner"
+							type="tns:GenericException"
+							minOccurs="0"/>
+					<xs:element name="category"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="uiHelperUUID"
+							type="tns:UUID"
+							minOccurs="0"/>
+					<xs:element name="creationStack"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="clsid"
+						type="tns:UUID"
+						use="required"/>
+				<xs:attribute name="encoded"
+						type="xs:boolean"
+						default="false"/>
+			</xs:complexType>
+			<xs:complexType name="KeyAndValue">
+				<xs:sequence>
+					<xs:element name="Key"/>
+					<xs:element name="Value"
+							nillable="true"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="LocalStringItemType">
+				<xs:sequence>
+					<xs:element name="lang"
+							type="xs:NMTOKEN"/>
+					<xs:element name="content"
+							type="xs:string"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="LocalStringType">
+				<xs:sequence>
+					<xs:element name="item"
+							type="tns:LocalStringItemType"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="MainClientApplicationWindowMode">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Normal"/>
+					<xs:enumeration value="Workplace"/>
+					<xs:enumeration value="FullscreenWorkplace"/>
+					<xs:enumeration value="Kiosk"/>
+					<xs:enumeration value="EmbeddedWorkplace"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="Map">
+				<xs:sequence>
+					<xs:element name="pair"
+							type="tns:KeyAndValue"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="Null">
+				<xs:restriction base="xs:string">
+					<xs:length value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="NumberQualifiers">
+				<xs:sequence>
+					<xs:element name="Digits"
+							type="xs:decimal"/>
+					<xs:element name="FractionDigits"
+							type="xs:decimal"/>
+					<xs:element name="AllowedSign"
+							type="tns:AllowedSign"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="ObjectVersion">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="[0-9a-fA-F]{40}"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="StandardBeginningDate">
+				<xs:sequence>
+					<xs:element name="variant"/>
+					<xs:element name="date"
+							type="xs:dateTime"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="StandardBeginningDateVariant">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Custom"/>
+					<xs:enumeration value="BeginningOfThisDay"/>
+					<xs:enumeration value="BeginningOfThisWeek"/>
+					<xs:enumeration value="BeginningOfThisTenDays"/>
+					<xs:enumeration value="BeginningOfThisMonth"/>
+					<xs:enumeration value="BeginningOfThisQuarter"/>
+					<xs:enumeration value="BeginningOfThisHalfYear"/>
+					<xs:enumeration value="BeginningOfThisYear"/>
+					<xs:enumeration value="BeginningOfLastDay"/>
+					<xs:enumeration value="BeginningOfLastWeek"/>
+					<xs:enumeration value="BeginningOfLastTenDays"/>
+					<xs:enumeration value="BeginningOfLastMonth"/>
+					<xs:enumeration value="BeginningOfLastQuarter"/>
+					<xs:enumeration value="BeginningOfLastHalfYear"/>
+					<xs:enumeration value="BeginningOfLastYear"/>
+					<xs:enumeration value="BeginningOfNextDay"/>
+					<xs:enumeration value="BeginningOfNextWeek"/>
+					<xs:enumeration value="BeginningOfNextTenDays"/>
+					<xs:enumeration value="BeginningOfNextMonth"/>
+					<xs:enumeration value="BeginningOfNextQuarter"/>
+					<xs:enumeration value="BeginningOfNextHalfYear"/>
+					<xs:enumeration value="BeginningOfNextYear"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="StandardPeriod">
+				<xs:sequence>
+					<xs:element name="variant"/>
+					<xs:element name="startDate"
+							type="xs:dateTime"
+							minOccurs="0"/>
+					<xs:element name="endDate"
+							type="xs:dateTime"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="StandardPeriodVariant">
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Custom"/>
+					<xs:enumeration value="Today"/>
+					<xs:enumeration value="ThisWeek"/>
+					<xs:enumeration value="ThisTenDays"/>
+					<xs:enumeration value="ThisMonth"/>
+					<xs:enumeration value="ThisQuarter"/>
+					<xs:enumeration value="ThisHalfYear"/>
+					<xs:enumeration value="ThisYear"/>
+					<xs:enumeration value="FromBeginningOfThisWeek"/>
+					<xs:enumeration value="FromBeginningOfThisTenDays"/>
+					<xs:enumeration value="FromBeginningOfThisMonth"/>
+					<xs:enumeration value="FromBeginningOfThisQuarter"/>
+					<xs:enumeration value="FromBeginningOfThisHalfYear"/>
+					<xs:enumeration value="FromBeginningOfThisYear"/>
+					<xs:enumeration value="Yesterday"/>
+					<xs:enumeration value="LastWeek"/>
+					<xs:enumeration value="LastTenDays"/>
+					<xs:enumeration value="LastMonth"/>
+					<xs:enumeration value="LastQuarter"/>
+					<xs:enumeration value="LastHalfYear"/>
+					<xs:enumeration value="LastYear"/>
+					<xs:enumeration value="LastWeekTillSameWeekDay"/>
+					<xs:enumeration value="LastTenDaysTillSameDayNumber"/>
+					<xs:enumeration value="LastMonthTillSameDate"/>
+					<xs:enumeration value="LastQuarterTillSameDate"/>
+					<xs:enumeration value="LastHalfYearTillSameDate"/>
+					<xs:enumeration value="LastYearTillSameDate"/>
+					<xs:enumeration value="Tomorrow"/>
+					<xs:enumeration value="NextWeek"/>
+					<xs:enumeration value="NextTenDays"/>
+					<xs:enumeration value="NextMonth"/>
+					<xs:enumeration value="NextQuarter"/>
+					<xs:enumeration value="NextHalfYear"/>
+					<xs:enumeration value="NextYear"/>
+					<xs:enumeration value="NextWeekTillSameWeekDay"/>
+					<xs:enumeration value="NextTenDaysTillSameDayNumber"/>
+					<xs:enumeration value="NextMonthTillSameDate"/>
+					<xs:enumeration value="NextQuarterTillSameDate"/>
+					<xs:enumeration value="NextHalfYearTillSameDate"/>
+					<xs:enumeration value="NextYearTillSameDate"/>
+					<xs:enumeration value="TillEndOfThisWeek"/>
+					<xs:enumeration value="TillEndOfThisTenDays"/>
+					<xs:enumeration value="TillEndOfThisMonth"/>
+					<xs:enumeration value="TillEndOfThisQuarter"/>
+					<xs:enumeration value="TillEndOfThisHalfYear"/>
+					<xs:enumeration value="TillEndOfThisYear"/>
+					<xs:enumeration value="Last7Days"/>
+					<xs:enumeration value="Next7Days"/>
+					<xs:enumeration value="Month"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="StringQualifiers">
+				<xs:sequence>
+					<xs:element name="Length"
+							type="xs:decimal"/>
+					<xs:element name="AllowedLength"
+							type="tns:AllowedLength"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="Structure">
+				<xs:sequence>
+					<xs:element name="Property"
+							minOccurs="0"
+							maxOccurs="unbounded">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="Value"
+										nillable="true"/>
+							</xs:sequence>
+							<xs:attribute name="name"
+									type="xs:NMTOKEN"
+									use="required"/>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="Type">
+				<xs:restriction base="xs:QName"/>
+			</xs:simpleType>
+			<xs:complexType name="TypeDescription">
+				<xs:sequence>
+					<xs:element name="Type"
+							type="xs:QName"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="TypeSet"
+							type="xs:QName"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="TypeId"
+							type="tns:UUID"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="NumberQualifiers"
+							type="tns:NumberQualifiers"
+							minOccurs="0"/>
+					<xs:element name="StringQualifiers"
+							type="tns:StringQualifiers"
+							minOccurs="0"/>
+					<xs:element name="DateQualifiers"
+							type="tns:DateQualifiers"
+							minOccurs="0"/>
+					<xs:element name="BinaryDataQualifiers"
+							type="tns:BinaryDataQualifiers"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:simpleType name="UUID">
+				<xs:restriction base="xs:string">
+					<xs:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+				</xs:restriction>
+			</xs:simpleType>
+			<xs:complexType name="ValueListItemType">
+				<xs:sequence>
+					<xs:element name="value"
+							nillable="true"/>
+					<xs:element name="presentation"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="checkState"
+							type="xs:decimal"
+							minOccurs="0"/>
+					<xs:element name="picture"
+							minOccurs="0"/>
+					<xs:element name="id"
+							type="xs:long"
+							minOccurs="0"/>
+					<xs:element name="formatPresentationSpecified"
+							type="xs:boolean"
+							minOccurs="0"/>
+					<xs:element name="formatPresentation"
+							type="xs:string"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueListType">
+				<xs:choice>
+					<xs:element name="valueType"
+							type="tns:TypeDescription"/>
+					<xs:element name="availableValues"
+							type="tns:ValueListType"
+							minOccurs="0"/>
+					<xs:element name="lastId"
+							type="xs:long"
+							minOccurs="0"/>
+					<xs:element name="item"
+							type="tns:ValueListItemType"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:choice>
+			</xs:complexType>
+			<xs:simpleType name="ValueStorage">
+				<xs:restriction base="xs:base64Binary"/>
+			</xs:simpleType>
+			<xs:complexType name="ValueTable">
+				<xs:sequence>
+					<xs:element name="column"
+							type="tns:ValueTableColumn"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="index"
+							type="tns:ValueTableIndex"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="row"
+							type="tns:ValueTableRow"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTableColumn">
+				<xs:sequence>
+					<xs:element name="Name"
+							type="xs:NMTOKEN"
+							minOccurs="0"/>
+					<xs:element name="ValueType"
+							type="tns:TypeDescription"
+							minOccurs="0"/>
+					<xs:element name="Title"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Width"
+							type="xs:nonNegativeInteger"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTableIndex">
+				<xs:sequence>
+					<xs:element name="column"
+							type="xs:NMTOKEN"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTableRow">
+				<xs:sequence>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTree">
+				<xs:sequence>
+					<xs:element name="column"
+							type="tns:ValueTreeColumn"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="row"
+							type="tns:ValueTreeRow"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTreeColumn">
+				<xs:sequence>
+					<xs:element name="Name"
+							type="xs:NMTOKEN"
+							minOccurs="0"/>
+					<xs:element name="ValueType"
+							type="tns:TypeDescription"
+							minOccurs="0"/>
+					<xs:element name="Title"
+							type="xs:string"
+							minOccurs="0"/>
+					<xs:element name="Width"
+							type="xs:nonNegativeInteger"
+							minOccurs="0"/>
+				</xs:sequence>
+			</xs:complexType>
+			<xs:complexType name="ValueTreeRow">
+				<xs:sequence>
+					<xs:element name="row"
+							type="tns:ValueTreeRow"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+					<xs:element name="Value"
+							nillable="true"
+							minOccurs="0"
+							maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:complexType>
+		</xs:schema>
+	</types>
+	<message name="ConnectRequestMessage">
+		<part name="parameters"
+				element="tns:Connect"/>
+	</message>
+	<message name="ConnectResponseMessage">
+		<part name="parameters"
+				element="tns:ConnectResponse"/>
+	</message>
+	<message name="GetDocsRequestMessage">
+		<part name="parameters"
+				element="tns:GetDocs"/>
+	</message>
+	<message name="GetDocsResponseMessage">
+		<part name="parameters"
+				element="tns:GetDocsResponse"/>
+	</message>
+	<message name="GetDocTypesRequestMessage">
+		<part name="parameters"
+				element="tns:GetDocTypes"/>
+	</message>
+	<message name="GetDocTypesResponseMessage">
+		<part name="parameters"
+				element="tns:GetDocTypesResponse"/>
+	</message>
+	<message name="GetGoodRequestMessage">
+		<part name="parameters"
+				element="tns:GetGood"/>
+	</message>
+	<message name="GetGoodResponseMessage">
+		<part name="parameters"
+				element="tns:GetGoodResponse"/>
+	</message>
+	<message name="GetPriceListRequestMessage">
+		<part name="parameters"
+				element="tns:GetPriceList"/>
+	</message>
+	<message name="GetPriceListResponseMessage">
+		<part name="parameters"
+				element="tns:GetPriceListResponse"/>
+	</message>
+	<message name="GetPriceListPackageRequestMessage">
+		<part name="parameters"
+				element="tns:GetPriceListPackage"/>
+	</message>
+	<message name="GetPriceListPackageResponseMessage">
+		<part name="parameters"
+				element="tns:GetPriceListPackageResponse"/>
+	</message>
+	<message name="GetSettingsRequestMessage">
+		<part name="parameters"
+				element="tns:GetSettings"/>
+	</message>
+	<message name="GetSettingsResponseMessage">
+		<part name="parameters"
+				element="tns:GetSettingsResponse"/>
+	</message>
+	<message name="GetVersionRequestMessage">
+		<part name="parameters"
+				element="tns:GetVersion"/>
+	</message>
+	<message name="GetVersionResponseMessage">
+		<part name="parameters"
+				element="tns:GetVersionResponse"/>
+	</message>
+	<message name="PostDocsRequestMessage">
+		<part name="parameters"
+				element="tns:PostDocs"/>
+	</message>
+	<message name="PostDocsResponseMessage">
+		<part name="parameters"
+				element="tns:PostDocsResponse"/>
+	</message>
+	<message name="PreparePriceListRequestMessage">
+		<part name="parameters"
+				element="tns:PreparePriceList"/>
+	</message>
+	<message name="PreparePriceListResponseMessage">
+		<part name="parameters"
+				element="tns:PreparePriceListResponse"/>
+	</message>
+	<portType name="EquipmentServicePortType">
+		<operation name="Connect">
+			<input message="tns:ConnectRequestMessage"/>
+			<output message="tns:ConnectResponseMessage"/>
+		</operation>
+		<operation name="GetDocs">
+			<input message="tns:GetDocsRequestMessage"/>
+			<output message="tns:GetDocsResponseMessage"/>
+		</operation>
+		<operation name="GetDocTypes">
+			<input message="tns:GetDocTypesRequestMessage"/>
+			<output message="tns:GetDocTypesResponseMessage"/>
+		</operation>
+		<operation name="GetGood">
+			<input message="tns:GetGoodRequestMessage"/>
+			<output message="tns:GetGoodResponseMessage"/>
+		</operation>
+		<operation name="GetPriceList">
+			<input message="tns:GetPriceListRequestMessage"/>
+			<output message="tns:GetPriceListResponseMessage"/>
+		</operation>
+		<operation name="GetPriceListPackage">
+			<input message="tns:GetPriceListPackageRequestMessage"/>
+			<output message="tns:GetPriceListPackageResponseMessage"/>
+		</operation>
+		<operation name="GetSettings">
+			<input message="tns:GetSettingsRequestMessage"/>
+			<output message="tns:GetSettingsResponseMessage"/>
+		</operation>
+		<operation name="GetVersion">
+			<input message="tns:GetVersionRequestMessage"/>
+			<output message="tns:GetVersionResponseMessage"/>
+		</operation>
+		<operation name="PostDocs">
+			<input message="tns:PostDocsRequestMessage"/>
+			<output message="tns:PostDocsResponseMessage"/>
+		</operation>
+		<operation name="PreparePriceList">
+			<input message="tns:PreparePriceListRequestMessage"/>
+			<output message="tns:PreparePriceListResponseMessage"/>
+		</operation>
+	</portType>
+	<binding name="EquipmentServiceSoapBinding"
+			type="tns:EquipmentServicePortType">
+		<soapbind:binding style="document"
+				transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="Connect">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:Connect"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetDocs">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetDocs"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetDocTypes">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetDocTypes"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetGood">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetGood"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetPriceList">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetPriceList"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetPriceListPackage">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetPriceListPackage"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetSettings">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetSettings"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetVersion">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetVersion"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="PostDocs">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:PostDocs"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="PreparePriceList">
+			<soapbind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:PreparePriceList"/>
+			<input>
+				<soapbind:body use="literal"/>
+			</input>
+			<output>
+				<soapbind:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<binding name="EquipmentServiceSoap12Binding"
+			type="tns:EquipmentServicePortType">
+		<soap12bind:binding style="document"
+				transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="Connect">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:Connect"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetDocs">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetDocs"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetDocTypes">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetDocTypes"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetGood">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetGood"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetPriceList">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetPriceList"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetPriceListPackage">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetPriceListPackage"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetSettings">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetSettings"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GetVersion">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:GetVersion"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="PostDocs">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:PostDocs"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="PreparePriceList">
+			<soap12bind:operation style="document"
+					soapAction="http://www.1c.ru/EquipmentService#EquipmentService:PreparePriceList"/>
+			<input>
+				<soap12bind:body use="literal"/>
+			</input>
+			<output>
+				<soap12bind:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<service name="EquipmentService">
+		<port name="EquipmentServiceSoap"
+				binding="tns:EquipmentServiceSoapBinding">
+			<documentation> 
+				<wsi:Claim xmlns:wsi="http://ws-i.org/schemas/conformanceClaim/"
+						conformsTo="http://ws-i.org/profiles/basic/1.1"/>
+			</documentation>
+			<soapbind:address location="http://1c83.centr-san.ru/IS/ws/EquipmentService.1cws"/>
+		</port>
+		<port name="EquipmentServiceSoap12"
+				binding="tns:EquipmentServiceSoap12Binding">
+			<soap12bind:address location="http://1c83.centr-san.ru/IS/ws/EquipmentService.1cws"/>
+		</port>
+	</service>
+</definitions>

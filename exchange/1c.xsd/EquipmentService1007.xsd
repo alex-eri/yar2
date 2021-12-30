@@ -1,0 +1,315 @@
+﻿<xs:schema xmlns:ns1="http://v8.1c.ru/8.1/data/core" xmlns:tns="http://www.1c.ru/EquipmentService/1.0.0.7" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.1c.ru/EquipmentService/1.0.0.7" attributeFormDefault="unqualified" elementFormDefault="qualified">
+	<xs:import namespace="http://v8.1c.ru/8.1/data/core"/>
+	<xs:simpleType name="CodeType">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="36"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DecimalType">
+		<xs:restriction base="xs:decimal"/>
+	</xs:simpleType>
+	<xs:complexType name="DocTypes">
+		<xs:sequence>
+			<xs:element name="RecordDocType" type="tns:ТипыДокументовЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="IntegerType">
+		<xs:restriction base="xs:integer">
+			<xs:minInclusive value="0"/>
+			<xs:fractionDigits value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MoneyType">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="15"/>
+			<xs:fractionDigits value="2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="NameType">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="PaymentType">
+		<xs:restriction base="xs:decimal">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="99"/>
+			<xs:fractionDigits value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="PostDocsResponse">
+		<xs:sequence>
+			<xs:element name="Succeeded" type="xs:boolean"/>
+			<xs:element name="Description" type="tns:StringType" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PriceCheckerReport">
+		<xs:sequence>
+			<xs:element name="PriceCheckerReport" type="tns:ОтчетОЦенниках" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="Processed" type="tns:ProcessedType"/>
+	</xs:complexType>
+	<xs:complexType name="PriceList">
+		<xs:sequence>
+			<xs:element name="Groups" type="tns:ГруппыТоваров" minOccurs="0"/>
+			<xs:element name="Goods" type="tns:Товары" minOccurs="0"/>
+			<xs:element name="Extensions" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="Processed" type="tns:ProcessedType"/>
+		<xs:attribute name="FullLoad" type="xs:boolean" use="required"/>
+		<xs:attribute name="FormatVersion" type="tns:IntegerType" use="required"/>
+		<xs:attribute name="PackageNumber" type="tns:IntegerType" use="required"/>
+		<xs:attribute name="PackageTotalNumber" type="tns:IntegerType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="PriceListPackage">
+		<xs:sequence>
+			<xs:element name="Succeeded" type="xs:boolean"/>
+			<xs:element name="PriceList" type="tns:PriceList" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="ProcessedType">
+		<xs:restriction base="xs:dateTime"/>
+	</xs:simpleType>
+	<xs:simpleType name="QuantityType">
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="15"/>
+			<xs:fractionDigits value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="SalesReports">
+		<xs:sequence>
+			<xs:element name="Report" type="tns:ОтчетОПродажах" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="Processed" type="tns:ProcessedType"/>
+		<xs:attribute name="FormatVersion" type="tns:IntegerType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="Settings">
+		<xs:sequence>
+			<xs:element name="CompanyName" type="tns:NameType" minOccurs="0"/>
+			<xs:element name="Taxation" type="tns:Taxation" minOccurs="0"/>
+			<xs:element name="UseDiscounts" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="UseBankingCard" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="INN" type="tns:StringType" minOccurs="0"/>
+			<xs:element name="PaymentKinds" type="tns:ВидыОплаты" minOccurs="0"/>
+			<xs:element name="Taxes" type="tns:Налоги" minOccurs="0"/>
+			<xs:element name="TaxRateCombinations" type="tns:КомбинацииНалогов" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="Processed" type="tns:ProcessedType"/>
+		<xs:attribute name="FormatVersion" type="tns:IntegerType" use="required"/>
+	</xs:complexType>
+	<xs:simpleType name="StringID">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="36"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="StringType">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="Taxation">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Общая"/>
+			<xs:enumeration value="Упрощенная"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="UUIDType">
+		<xs:restriction base="ns1:UUID"/>
+	</xs:simpleType>
+	<xs:complexType name="ВидыОплаты">
+		<xs:sequence>
+			<xs:element name="RecordKind" type="tns:ВидыОплатыЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ВидыОплатыЗапись">
+		<xs:attribute name="Code" type="tns:CodeType"/>
+		<xs:attribute name="PaymentType" type="tns:PaymentType" use="required"/>
+		<xs:attribute name="Name" type="tns:NameType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="ГруппыТоваров">
+		<xs:sequence>
+			<xs:element name="RecordGroup" type="tns:ГруппыТоваровЗапись" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ГруппыТоваровЗапись">
+		<xs:attribute name="Code" type="tns:CodeType" use="required"/>
+		<xs:attribute name="Name" type="tns:NameType" use="required"/>
+		<xs:attribute name="GroupCode" type="tns:CodeType" use="required"/>
+		<xs:attribute name="ID" type="tns:UUIDType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="ДопСведения">
+		<xs:sequence>
+			<xs:element name="RecordExtension"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ДопСведенияЗапись">
+		<xs:attribute name="Code" use="required"/>
+		<xs:attribute name="Name" use="required"/>
+		<xs:attribute name="Value" use="required"/>
+		<xs:attribute name="BarCode" use="required"/>
+		<xs:attribute name="Price" use="required"/>
+		<xs:attribute name="Remainder" type="tns:QuantityType"/>
+	</xs:complexType>
+	<xs:complexType name="КомбинацииНалогов">
+		<xs:sequence>
+			<xs:element name="RecordTaxRateCombination" type="tns:КомбинацииНалоговЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="КомбинацииНалоговЗапись">
+		<xs:sequence>
+			<xs:element name="CombinationTaxRates" type="tns:СтавкиКомбинаций"/>
+		</xs:sequence>
+		<xs:attribute name="Code" type="tns:IntegerType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="Налоги">
+		<xs:sequence>
+			<xs:element name="RecordTax" type="tns:НалогиЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="НалогиЗапись">
+		<xs:sequence>
+			<xs:element name="TaxRates" type="tns:СтавкиНалогов"/>
+		</xs:sequence>
+		<xs:attribute name="Code" type="tns:CodeType" use="required"/>
+		<xs:attribute name="Name" type="tns:NameType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОПродажах">
+		<xs:sequence>
+			<xs:element name="Goods" type="tns:ОтчетОПродажахТовары"/>
+			<xs:element name="Payments" type="tns:ОтчетОПродажахОплаты"/>
+			<xs:element name="AlcoholTareOpening" type="tns:ОтчетОПродажахВскрытияТары" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="SessionNumber" type="tns:StringType" use="required"/>
+		<xs:attribute name="DateOpen" type="xs:dateTime" use="required"/>
+		<xs:attribute name="DateClose" type="xs:dateTime" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОПродажахВскрытияТары">
+		<xs:sequence>
+			<xs:element name="RecordAlcoholTareOpening" type="tns:ОтчетОПродажахВскрытияТарыЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОПродажахВскрытияТарыЗапись">
+		<xs:attribute name="Date" type="xs:dateTime" use="required"/>
+		<xs:attribute name="Code" type="tns:CodeType" use="required"/>
+		<xs:attribute name="Quantity" type="tns:QuantityType" use="required"/>
+		<xs:attribute name="AlcoholExciseStamp" type="tns:StringType"/>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОПродажахОплаты">
+		<xs:sequence>
+			<xs:element name="RecordPayment" type="tns:ОтчетОПродажахОплатыЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОПродажахОплатыЗапись">
+		<xs:attribute name="PaymentType" type="tns:PaymentType" use="required"/>
+		<xs:attribute name="Amount" type="tns:MoneyType" use="required"/>
+		<xs:attribute name="CodePaymentKind" type="tns:CodeType"/>
+		<xs:attribute name="Canceled" type="xs:boolean"/>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОПродажахТовары">
+		<xs:sequence>
+			<xs:element name="RecordGood" type="tns:ОтчетОПродажахТоварыЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОПродажахТоварыЗапись">
+		<xs:attribute name="Code" type="tns:CodeType" use="required"/>
+		<xs:attribute name="Quantity" type="tns:QuantityType" use="required"/>
+		<xs:attribute name="Price" type="tns:MoneyType" use="required"/>
+		<xs:attribute name="Amount" type="tns:MoneyType" use="required"/>
+		<xs:attribute name="Canceled" type="xs:boolean"/>
+		<xs:attribute name="AlcoholExciseStamp" type="tns:StringType"/>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОЦенниках">
+		<xs:sequence>
+			<xs:element name="PriceCheckerReportRecord" type="tns:ОтчетОЦенникахЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ОтчетОЦенникахЗапись">
+		<xs:attribute name="SKU" type="tns:CodeType" use="required"/>
+		<xs:attribute name="Barcode" type="tns:CodeType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="СписокСтавокЗапись">
+		<xs:attribute name="TaxCode" type="tns:CodeType" use="required"/>
+		<xs:attribute name="TaxRateCode" type="tns:IntegerType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="СтавкиКомбинаций">
+		<xs:sequence>
+			<xs:element name="RecordCombinationTaxRate" type="tns:СписокСтавокЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="СтавкиНалогов">
+		<xs:sequence>
+			<xs:element name="RecordTaxRate" type="tns:СтавкиНалоговЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="СтавкиНалоговЗапись">
+		<xs:attribute name="Code" type="tns:IntegerType" use="required"/>
+		<xs:attribute name="Text" type="tns:NameType" use="required"/>
+		<xs:attribute name="Value" type="tns:MoneyType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="ТипыДокументовЗапись">
+		<xs:attribute name="DocType" type="tns:StringType" use="required"/>
+		<xs:attribute name="CanGet" type="xs:boolean" use="required"/>
+		<xs:attribute name="CanPost" type="xs:boolean" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="Товары">
+		<xs:sequence>
+			<xs:element name="RecordGood" type="tns:ТоварыЗапись" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ТоварыЗапись">
+		<xs:sequence>
+			<xs:element name="Characteristic" type="tns:Характеристики" minOccurs="0"/>
+			<xs:element name="Packing" type="tns:Упаковки" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="Code" type="tns:CodeType"/>
+		<xs:attribute name="GroupCode" type="tns:CodeType" use="required"/>
+		<xs:attribute name="Name" type="tns:NameType" use="required"/>
+		<xs:attribute name="Article" type="tns:StringType" use="required"/>
+		<xs:attribute name="UnitOfMeasurement" type="tns:StringType" use="required"/>
+		<xs:attribute name="Tax" type="tns:DecimalType" use="required"/>
+		<xs:attribute name="IsWeightGoods" type="xs:boolean" use="required"/>
+		<xs:attribute name="BarCode" type="tns:StringType"/>
+		<xs:attribute name="Price" type="tns:MoneyType"/>
+		<xs:attribute name="Service" type="xs:boolean" use="required"/>
+		<xs:attribute name="Remainder" type="tns:QuantityType"/>
+		<xs:attribute name="HavingCharacteristic" type="xs:boolean" use="required"/>
+		<xs:attribute name="HavingPacking" type="xs:boolean" use="required"/>
+		<xs:attribute name="TaxCode" type="tns:IntegerType"/>
+		<xs:attribute name="Alcohol" type="xs:boolean"/>
+		<xs:attribute name="AlcoholExcisable" type="xs:boolean"/>
+		<xs:attribute name="AlcoholKindCode" type="tns:CodeType"/>
+		<xs:attribute name="AlcoholContainerSize" type="tns:QuantityType"/>
+		<xs:attribute name="AlcoholStrength" type="tns:QuantityType"/>
+		<xs:attribute name="VendorINNCode" type="tns:StringType"/>
+		<xs:attribute name="VendorKPPCode" type="tns:StringType"/>
+		<xs:attribute name="ID" type="tns:UUIDType" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="Упаковки">
+		<xs:sequence>
+			<xs:element name="RecordPacking" type="tns:УпаковкиЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="УпаковкиЗапись">
+		<xs:attribute name="Code" type="tns:CodeType" use="required"/>
+		<xs:attribute name="Name" type="tns:NameType" use="required"/>
+		<xs:attribute name="Coefficient" type="tns:QuantityType" use="required"/>
+		<xs:attribute name="BarCode" type="tns:StringType"/>
+		<xs:attribute name="Price" type="tns:MoneyType" use="required"/>
+		<xs:attribute name="Remainder" type="tns:QuantityType"/>
+		<xs:attribute name="ID" type="tns:UUIDType"/>
+	</xs:complexType>
+	<xs:complexType name="Характеристики">
+		<xs:sequence>
+			<xs:element name="RecordCharacteristic" type="tns:ХарактеристикиЗапись" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ХарактеристикиЗапись">
+		<xs:sequence>
+			<xs:element name="Packing" type="tns:Упаковки" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="Code" type="tns:CodeType"/>
+		<xs:attribute name="Name" type="tns:NameType" use="required"/>
+		<xs:attribute name="BarCode" type="tns:StringType"/>
+		<xs:attribute name="Price" type="tns:MoneyType"/>
+		<xs:attribute name="Remainder" type="tns:QuantityType"/>
+		<xs:attribute name="HavingPacking" type="xs:boolean"/>
+		<xs:attribute name="ID" type="tns:UUIDType" use="required"/>
+	</xs:complexType>
+</xs:schema>

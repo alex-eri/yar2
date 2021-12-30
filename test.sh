@@ -1,7 +1,7 @@
 #!/bin/bash
 
 pushd front
-yarn generate
+yarn generate --force-build --devtools &
 popd
 
 rm -rf ~/.pyxbld/

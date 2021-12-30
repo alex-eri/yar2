@@ -21,7 +21,7 @@ for path0 in ['front/dist/', 'sql/', 'extensions/']:
             data_files.append((path1, files1))
             package_data.extend(files1)
 
-os.system('pushd front;yarn generate;popd;')
+os.system('pushd front;yarn generate --force-build --spa --modern;popd;')
 os.system('rm -f dist/*')
 os.system('tar cf dist/services.tar.gz -C services/ --group=root --owner=root .')
 

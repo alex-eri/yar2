@@ -55,8 +55,6 @@ async def view_main(ready):
         driver.delete_all_cookies()
         driver.get(HOME)
 
-    TEST=('--test' in sys.argv)
-
     while True:
 
         logging.info('starting view')
@@ -74,7 +72,8 @@ async def view_main(ready):
                 resp = await session.get(f'http://localhost:3001/api/hardware/{hid}')
                 conf = await resp.json()
                 print(conf)
-        except:
+        except Exception as e:
+            logging.critical(e)
             await asyncio.sleep(1)
             continue
         
@@ -104,6 +103,7 @@ async def view_main(ready):
 
         if hardware_check(hardware_code, conf.get('hwkey')):
             HOME = f'http://localhost:3001/?hid={hid}'
+            TEST = ('--test' in sys.argv)
         else:
             HOME = f'http://localhost:3001/license?hid={hid}'
             TEST = True
@@ -153,4 +153,5 @@ async def view_main(ready):
 
 if __name__ =="__main__":
     ready = asyncio.Event()
+    ready.set()
     asyncio.run(view_main(ready))

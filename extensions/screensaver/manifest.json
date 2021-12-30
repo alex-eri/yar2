@@ -1,6 +1,6 @@
 {
-    "name": "Virtual Keyboard",
-    "description": "Fullscreen on-screen virtual keyboard for touch screen devices",
+    "name": "Screensaver",
+    "description": "Mouse event emmiter",
     "manifest_version": 2,
     "version": "0.1.1",
 
