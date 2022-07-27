@@ -7,7 +7,6 @@
         }}</v-alert>
         <v-alert v-else type="info">
           Следуйте инструкциям на терминале
-         
         </v-alert>
         </v-col
       >
@@ -48,11 +47,10 @@ export default {
     },
   },
   async fetch() {
-    console.log("aq51");
     var ammount = this.total - this.paid;
     const self = this;
     try {
-      this.payment = await this.$axios.$post("/api/acquiring", {
+      this.payment = await this.$axios.$post("/atm/sber/acquiring", {
         ammount: ammount,
       });
     } catch (error) {
@@ -60,17 +58,13 @@ export default {
       this.payment.status = error.response.status;
       this.payment.status_text = error.response.statusText;
       this.payment.message = error.response.data;
-      console.log(this.$router);
     }
     await this.setpayment(this.payment);
-    console.log("aq99")
-    console.log(this.total - this.paid)
     if (this.total - this.paid < 0.01) {
+      await sleep(0.5)
       this.$router.replace("/shop/fiscal");
     } else {
-      console.log('sleep')
       await sleep(5);
-      console.log('sleepd')
       this.$router.replace("/shop/checkout");
     }
   },

@@ -73,7 +73,7 @@ hide-default-footer
 
   methods: {
     async enable(item) {
-      var result = await this.$axios.$post('/api/goodenable/'+item.id, {enabled:!item.enabled})
+      var result = await this.$axios.$post('/api/goodenable/'+item.id, {enabled: !item.enabled})
       item.enabled = result.enabled
       var i = this.allpages.findIndex(e=>e.id==item.id)
       this.$set(this.allpages, i , item)

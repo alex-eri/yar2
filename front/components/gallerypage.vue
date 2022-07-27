@@ -1,22 +1,35 @@
 <template>
+  <v-carousel
+    :interval="30000"
+    :cycle="!touched"
+    :touchless="zoom"
+    height="100%"
+    hide-delimiters
+    v-model="current"
+  >
+    <v-window-item v-for="i in content.urls" :key="i.id">
+      <template>
+        <pinch-zoom
+          ref="pinch"
+          style="height: 100%; width: 100%"
+          :limitZoom="4"
+          :limitPan="true"
+          @zoom-changed="onZoom"
+        >
+          <v-img
+            :src="i.url"
+            class="galleryimg"
+            @click="setTouched"
+            @mousedown="setTouched"
+          ></v-img>
+        </pinch-zoom>
+      </template>
 
-<v-carousel interval=30000 cycle touch height="100%" hide-delimiters >
-
-    <v-carousel-item
-     v-for="i in content.urls"
-			:key="i.id"
-      :src="i.url"   
-    >
-
-            <template slot="placeholder">
-                <center><loading /></center>
-            </template>
-
-
-        </v-carousel-item>
+      <template slot="placeholder">
+        <center><loading /></center>
+      </template>
+    </v-window-item>
   </v-carousel>
-
-
 </template>
 <!--
 
@@ -38,22 +51,34 @@
 
 
 <script>
+export default {
+  props: ["page", "content"],
+  data() {
+    return {
+      touched: false,
+      zoom: false,
+      current: 0,
+    };
+  },
 
 
 
-  export default {
 
-    props: ['page','content'],
-    data () {
-      return {
-        zoom: 'calc(100% - 0px)'
+  fetch() {},
+
+  methods: {
+    onZoom(value) {
+      this.zoom = value
+    },
+    setTouched() {
+      if (this.touched) {
+        clearTimeout(this.touched);
       }
+      this.touched = setTimeout(() => {
+        this.touched = false;
+      }, 20000);
     },
-    fetch() {
-    },
-    methods:{
-
-    }
-
-  }
+  },
+  mounted() {},
+};
 </script>

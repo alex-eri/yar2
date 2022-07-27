@@ -27,6 +27,8 @@ var virtualKeyboardChromeExtensionDraggablingY = 0;
 var virtualKeyboardChromeExtensionRequestRefresh = false;
 var virtualKeyboardChromeExtensionKeyboardLoaded1 = "";
 
+var ForceIntelligentScroll = true;
+
 var hardwareAcceleration = true;
 var autoTrigger = false;
 var intelligentScroll = true;
@@ -64,7 +66,7 @@ function virtualKeyboardChromeExtension_make_object_visible() {
 		Element.prototype.documentOffsetTop = function () {
 			return this.offsetTop + (this.offsetParent ? (this.offsetParent.documentOffsetTop ? this.offsetParent.documentOffsetTop() : 0) : 0);
 		};
-		if (virtualKeyboardChromeExtensionFullScreenState && intelligentScroll) {
+		if ((virtualKeyboardChromeExtensionFullScreenState || ForceIntelligentScroll) && intelligentScroll ) {
 			var top = 0;
 			if (top == self)
 				top = virtualKeyboardChromeExtensionClickedElem.documentOffsetTop() - (window.innerHeight / 3);
@@ -213,7 +215,7 @@ function virtualKeyboardChromeExtension_click(key, skip) {
 							document.getElementById('virtualKeyboardChromeExtension').style.display = "none";
 						}
 					}, 500);
-					if (virtualKeyboardChromeExtensionFullScreenState && intelligentScroll) {
+					if ((virtualKeyboardChromeExtensionFullScreenState||ForceIntelligentScroll) && intelligentScroll) {
 						var scrollYAmount = document.body.scrollTop;
 						if ((scrollYAmount <= virtualKeyboardChromeExtensionStateNewPos + 50) && (scrollYAmount >= virtualKeyboardChromeExtensionStateNewPos - 50)) {
 							document.getElementById("virtualKeyboardChromeExtensionOverlayScrollExtend").style.display = "none";
@@ -263,7 +265,7 @@ function virtualKeyboardChromeExtension_click(key, skip) {
 						document.getElementById('virtualKeyboardChromeExtension').style.opacity = "0";
 						document.getElementById('virtualKeyboardChromeExtension').setAttribute("_state", "closed");
 						setTimeout(function () { document.getElementById('virtualKeyboardChromeExtension').style.display = "none"; }, 500);
-						if (virtualKeyboardChromeExtensionFullScreenState && intelligentScroll) {
+						if ((virtualKeyboardChromeExtensionFullScreenState ||ForceIntelligentScroll) && intelligentScroll) {
 							var scrollYAmount = document.body.scrollTop;
 							if ((scrollYAmount <= virtualKeyboardChromeExtensionStateNewPos + 50) && (scrollYAmount >= virtualKeyboardChromeExtensionStateNewPos - 50)) {
 								document.getElementById("virtualKeyboardChromeExtensionOverlayScrollExtend").style.display = "none";
@@ -338,6 +340,9 @@ function virtualKeyboardChromeExtension_click(key, skip) {
 				}
 				break;
 		}
+	var virtualKeyboardChromeExtensionInputBarTextBox = document.getElementById('virtualKeyboardChromeExtensionInputBarTextBox')
+    virtualKeyboardChromeExtensionInputBarTextBox.value = virtualKeyboardChromeExtensionClickedElem.value; //GH
+    virtualKeyboardChromeExtensionInputBarTextBox.scrollLeft = virtualKeyboardChromeExtensionInputBarTextBox.scrollWidth;
 	}
 }
 
@@ -388,6 +393,7 @@ function virtualKeyboardChromeExtension_getElementPositionX(obj) {
 }
 
 function virtualKeyboardChromeExtension_open_part2(pos) {
+	console.log(pos)
 	var windowScrollTop = document.body.scrollTop;
 	if (virtualKeyboardChromeExtensionCloseTimer != null) {
 		clearTimeout(virtualKeyboardChromeExtensionCloseTimer);
@@ -430,7 +436,7 @@ function virtualKeyboardChromeExtension_open_part2(pos) {
 	var virtualKeyboardChromeExtension_style = window.getComputedStyle(document.getElementById('virtualKeyboardChromeExtension'));
 	var current_height = parseFloat(virtualKeyboardChromeExtension_style.height) + parseFloat(virtualKeyboardChromeExtension_style.paddingTop) + parseFloat(virtualKeyboardChromeExtension_style.paddingBottom);
 	var current_zoom = parseFloat(virtualKeyboardChromeExtension_style.zoom);
-	if (virtualKeyboardChromeExtensionFullScreenState && intelligentScroll) {
+	if ((virtualKeyboardChromeExtensionFullScreenState || ForceIntelligentScroll )&& intelligentScroll) {
 		document.getElementById("virtualKeyboardChromeExtensionOverlayScrollExtend").style.height = (current_height * current_zoom) + "px";
 		document.getElementById("virtualKeyboardChromeExtensionOverlayScrollExtend").style.display = "block";
 		virtualKeyboardChromeExtension_make_object_visible();
@@ -506,7 +512,7 @@ function virtualKeyboardChromeExtension_open(posY, posX, force) {
 			}, 50);
 
 		} else if (virtualKeyboardChromeExtensionKeyboardEnabled != "false") {
-			if (virtualKeyboardChromeExtensionKeyboardLayout1Setting == undefined) { virtualKeyboardChromeExtensionKeyboardLayout1Setting = "en"; }
+			if (virtualKeyboardChromeExtensionKeyboardLayout1Setting == undefined) { virtualKeyboardChromeExtensionKeyboardLayout1Setting = "ru"; }
 			if (virtualKeyboardChromeExtensionKeyboardLoaded1 != virtualKeyboardChromeExtensionKeyboardLayout1Setting) {
 				var xmlhttp = new XMLHttpRequest();
 				xmlhttp.onreadystatechange = function () {
@@ -669,7 +675,6 @@ function xk_settings_load_main(response) {
 	if (response.openedFirstTime == undefined) {
 		//openUrl(chrome.extension.getURL("options.html"));
 	 	setting_set("openedFirstTime", "true");
-	 	setting_set("keyboardLayoutsList", JSON.stringify([{"value":"en","name":"English (QWERTY)"},{"value":"ru","name":"Russian (ЙЦУКЕН)"}]));
 	}
 	document.getElementById('virtualKeyboardChromeExtension').className = response.smallKeyboard == "true" ? "modeS" : "";
 	virtualKeyboardChromeExtensionFullScreenState = response.smallKeyboard != "true";

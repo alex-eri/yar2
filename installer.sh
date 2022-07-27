@@ -41,7 +41,7 @@ useradd --shell /bin/bash --create-home --groups audio,video,tty,lp,uucp,dialout
 kioskpsw=$(dd if=/dev/urandom bs=1 count=9 | base64)
 printf "${kioskpsw}\n${kioskpsw}" | passwd kiosk
 
-pip3 install --upgrade --no-index --find-links wheels/ FSLine touch_calibrator
+pip3 install --upgrade --no-index --find-links wheels/ ATM FSLine touch_calibrator
 tar xf ./services.tar.gz -C / --group=root --owner=root
 
 chown -R kiosk:kiosk /var/lib/kiosk

@@ -23,7 +23,9 @@ SECRET = secrets.token_hex(21)
 import codecs
 import subprocess
 import uuid
-
+import traceback
+import atm.sber.web
+import atm.cashcode.web
 # import gi
 # gi.require_version('Gst', '1.0')
 # from gi.repository import Gst
@@ -38,93 +40,18 @@ def convert_list(data):
 
 
 
-
-def exec_acquiring(ammount):
-    SBERPATH = os.environ.get('SBERPATH', '/opt/sberbank/')
-    SBERFRAC = int(os.environ.get('SBERFRAC', '100'))
-    
-    cwd = os.getcwd()
-    os.chdir(SBERPATH)
-
-    try:
-        try:
-            os.remove('e')
-            os.remove('p')
-        except FileNotFoundError:
-            pass
-
-        pilot = subprocess.run(
-            ['./sb_pilot', '1', str(int(ammount*SBERFRAC))],
-            capture_output=True,
-            encoding='koi8-r',
-            check=True
-        )
-
-    except Exception as err:
-        status_text = str(err)
-        return {'status_text': status_text, 'status': '-1'}
-
-    try:
-        e = codecs.open('e', encoding='koi8-r').read().splitlines()
-    except Exception as err:
-        return {'status_text': 'Нет ответа от терминала', 'status': '-2'}
-
-    try:
-        p = codecs.open('p', encoding='koi8-r').read()
-    except:
-        p = 'Нет чека'
-
-    os.chdir(cwd)
-
-    status, status_text = e[0].strip().split(',', maxsplit=1)
-
-    if status == '2000':
-        p = 'Отмененно клиентом'
-
-    try:
-        date = datetime.datetime.strptime(e[8].strip(), '%Y%m%d%H%M%S')
-    except ValueError:
-        date = datetime.datetime.now()
-
-    dates = date.isoformat('T')
-
-    ans = {
-        'type': 'electronicaly',
-        'answer' : e,
-        'message': p,
-        'status': status,
-        'status_text': status_text,
-        'card': e[1].strip(),
-        'auth': e[3].strip(),
-        'checkt': e[4].strip(),
-        'terminal': e[7].strip(),
-        'timet': dates,
-        'link': e[9].strip(),
-        'hash': e[10].strip(),
-        'merchant': e[13].strip()
-    }
-
-    if status == '0':
-        ans['ammount'] = ammount
-    else:
-        ans['ammount'] = 0
-
-    return ans
-
-
-@routes.post('/api/shift/open')
-async def shiftclose(request):
+async def atol_shift_close(kkt, params, op):
     data = {
         "uuid": str(uuid.uuid4()),
         "request": [
             {
-            "type": "openShift",
-            "electronically": True
+            "type": op,
+            "electronically": params.get('electronically', True)
             }
         ]
     }
     try:
-        async with aiohttp.ClientSession('http://localhost:16732/') as session:
+        async with aiohttp.ClientSession(kkt['options'].get('url','http://localhost:16732/')) as session:
             async with session.post('/api/v2/requests', json=data) as resp:
                 task = await resp.json()
     except aiohttp.client_exceptions.ClientConnectorError as e:
@@ -134,39 +61,43 @@ async def shiftclose(request):
                 "description": "Ошибка"
             }
         }
-    return web.json_response(task)
+    return task
 
 
-
-@routes.post('/api/shift/close')
-async def shiftclose(request):
-    data = {
-        "uuid": str(uuid.uuid4()),
-        "request": [
-            {
-            "type": "closeShift",
-            "electronically": True
-            }
-        ]
-    }
+async def shtrih_shift_close(kkt, params, op):
+    import pyshtrih
+    import pyshtrih.excepts
+    device = pyshtrih.ShtrihAllCommands(kkt['options']['port'], baudrate=kkt['options']['baudrate'], timeout=None)
+    device.connect()
+    res = None
     try:
-        async with aiohttp.ClientSession('http://localhost:16732/') as session:
-            async with session.post('/api/v2/requests', json=data) as resp:
-                task = await resp.json()
-    except aiohttp.client_exceptions.ClientConnectorError as e:
-        task = {
-            "error": {
-                "code": -1,
-                "description": "Ошибка"
-            }
-        }
-    return web.json_response(task)
+        if op == "openShift":
+            res = device.open_shift()
+        elif  op == "closeShift":
+            res = device.z_report()
+        task = {'raw': res.params, 'error': { 'code': res.params.get(pyshtrih.handlers.commands.ERROR_CODE_STR) } }
+    except pyshtrih.excepts.Error as e:
+        task = {'error': { 'code': e.code, 'description':  "{}: {}".format(e.cmd_name, e.code_desc) }}
+    return task
 
+
+@routes.post('/api/shift/{op}')
+async def shiftclose(request):
+    op = request.match_info.get('op') # openShift, closeShift, reportX
+    params = await request.json()
+    if list(filter( lambda x: x['type'] == 'fiscal' and  x['driver'] == 'atolkkt',  request.app.peripheral)):
+        kkt = next(filter( lambda x: x['type'] == 'fiscal' and x['driver'] == 'atolkkt',  request.app.peripheral))
+        task = await atol_shift_close(kkt, params, op)
+    elif list(filter( lambda x: x['type'] == 'fiscal' and  x['driver'] == 'pyshtrih',  request.app.peripheral)):
+        kkt = next(filter( lambda x: x['type'] == 'fiscal' and  x['driver'] == 'pyshtrih',  request.app.peripheral))
+        task = await shtrih_shift_close(kkt, params, op)
+    return web.json_response(task)
 
 
 @routes.post('/api/receipt/order')
 async def receiptorder(request):
     order = await  request.json()
+    kkt = next(filter( lambda x: x['type']=='printer' and x['driver'] == 'atolkkt',  request.app.peripheral))
 
     preItems = [
             {
@@ -193,7 +124,7 @@ async def receiptorder(request):
             }]
     }
     try:
-        async with aiohttp.ClientSession('http://localhost:16732/') as session:
+        async with aiohttp.ClientSession(kkt['options'].get('url','http://localhost:16732/')) as session:
             async with session.post('/api/v2/requests', json=data) as resp:
                 task = await resp.json()
     except aiohttp.client_exceptions.ClientConnectorError as e:
@@ -206,10 +137,7 @@ async def receiptorder(request):
     return web.json_response(task)
     
 
-
-@routes.post('/api/receipt/sell')
-async def receiptsell(request):
-    order = await  request.json()
+async def atol_sell(kkt, order):
 
     def paymentObject(e):
         if e['good_type'] in ['weight', 'piece']: return 'commodity'
@@ -223,7 +151,7 @@ async def receiptsell(request):
         {
             'tax': {'type': 'none'},
             'type':'position',
-            'name': e['title'],
+            'name': e['title'] + '/'.join([' '] + e.get('option',[])),
             "quantity": e['count'],
             "amount": e['count']*e['price'],
             'price': e['price'],
@@ -241,12 +169,11 @@ async def receiptsell(request):
         }
         return str(d.get(text,4))
         
-
     payments = [
         {
             'type': ptype(p['type']),
             'sum': p['ammount']
-        } for p in order['payments'] if p['ammount']
+        } for p in order['payments'] if p.get('ammount')
     ]
 
     receipt = {
@@ -261,7 +188,7 @@ async def receiptsell(request):
     }
     results=[]
     try:
-        async with aiohttp.ClientSession('http://localhost:16732/') as session:
+        async with aiohttp.ClientSession(kkt['options'].get('url','http://localhost:16732/')) as session:
             async with session.post('/api/v2/requests', json=data) as resp:
                 task = await resp.json()
     except aiohttp.client_exceptions.ClientConnectorError as e:
@@ -271,6 +198,80 @@ async def receiptsell(request):
                 "description": "Ошибка"
             }
         }
+    return task
+
+#02 3C 80 01 00 00 00 E8 03 00 00 00 64 00 00 00 00 01 00 00 00 00 C1 F3 EB EA E0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 E0 
+
+async def shtrih_sell(kkt, order, retry=1):
+    import pyshtrih
+    import functools
+    try:
+        device = pyshtrih.ShtrihAllCommands(kkt['options']['port'], baudrate=kkt['options']['baudrate'], timeout=None)
+        device.connect()
+        try:
+            res = device.cancel_check()
+            logging.info('check %s', res)
+        except:
+            pass
+        items = [
+            {
+                'name': e['title'] + '/'.join([' '] + e.get('option',[])),
+                "quantity": e['count'],
+                'price': e['price'],
+                'good_type': e['good_type']
+            } for e in order['goods']
+        ]
+
+        for item in items:
+            i = [item['name'], item['quantity'] * 1000000, item['price'] * 100]
+            if item['good_type'] in ['service']:
+                subject = 4
+            else:
+                subject = 1
+            logging.info('item %s', i)
+            ro = device.operation_v2(1, i, subject=subject, method=4)
+            logging.info('operation_v2 %s', ro)
+
+        payments = [
+            {
+                'type': p['type'],
+                'sum': p['ammount']
+            } for p in order['payments'] if p.get('ammount')
+        ]
+
+        logging.info('payments %s', payments)
+        cash = functools.reduce( lambda a,b: a+b['sum'], filter(lambda x: x['type'] in ['cash', 0], payments), 0)
+        electronicaly = functools.reduce( lambda a,b: a+b['sum'], filter(lambda x: x['type'] == 'electronicaly', payments), 0)
+
+        logging.info('payments %s', [cash, electronicaly])
+        res = device.close_check(cash*100, payment_type2=electronicaly*100)
+        logging.info('check %s', res)
+        task = {'raw': res.params, 'error': { 'code':  res.params.get(pyshtrih.handlers.commands.ERROR_CODE_STR)  } }
+
+    except pyshtrih.excepts.Error as e:
+        task = {'error': { 'code': e.code, 'description':  "{}: {}".format(e.cmd_name, e.code_desc) }}
+        logging.error(task)
+        if retry:
+            task2 = await shtrih_sell(kkt,order,retry=retry-1)
+            task2['retry'] = task
+            task = task2
+    except Exception as e:
+        task = {'error': { 'code': -1, 'description':  repr(e) }}
+        logging.error(task)
+
+
+
+    return task    
+
+@routes.post('/api/receipt/sell')
+async def receiptsell(request):
+    order = await  request.json()
+    if list(filter( lambda x:x['type'] == 'fiscal' and x['driver'] == 'atolkkt',  request.app.peripheral)):
+        kkt = next(filter( lambda x:x['type'] == 'fiscal' and x['driver'] == 'atolkkt',  request.app.peripheral))
+        task = await atol_sell(kkt, order)
+    elif list(filter( lambda x:x['type'] == 'fiscal' and x['driver'] == 'pyshtrih',  request.app.peripheral)):
+        kkt = next(filter( lambda x:x['type'] == 'fiscal' and x['driver'] == 'pyshtrih',  request.app.peripheral))
+        task = await shtrih_sell(kkt, order)
     return web.json_response(task)
 
 
@@ -284,26 +285,13 @@ async def receiptsell(request):
             return web.json_response( await resp.json())
 
 
-@routes.post('/api/acquiring')
-async def acquiring(request):
-    req = await  request.json()
-    logging.debug(req)
-    loop = asyncio.get_running_loop()
-    res = await loop.run_in_executor(None, exec_acquiring, req['ammount'])
-    # TODO update order on db
-    return web.json_response(res)
-
 
 @routes.post('/api/hardware/serial')
 async def hardware(request):
     data = await request.json()
-    hid = await request.app.queries.hardware_insert(request.app.db, **data)
-    logging.info(hid)
-    if not hid:
-        hid = await request.app.queries.hardware_serial(request.app.db, **data)
-        logging.info(hid)
-    frame = await request.app.queries.frame_insert(request.app.db, id=hid)
-    logging.info(frame)
+    await request.app.queries.hardware_insert(request.app.db, **data)
+    hid = await request.app.queries.hardware_serial(request.app.db, **data)
+    await request.app.queries.frame_insert(request.app.db, id=hid)
     asyncio.create_task(request.app.db.commit())
     return web.json_response(hid)
 
@@ -366,15 +354,25 @@ async def user(request):
         raise web.HTTPUnauthorized()
 
 
-async def recode_video(filename):
-    cmd = (
-        f'ffmpeg -hide_banner -err_detect ignore_err -i "{filename}"'
-        ' -r 24 -codec:v libx264  -codec:a aac -ac 2 -ar 48k '
-        ' -f segment -preset fast -segment_format mpegts '
-        ' -segment_list_type hls -segment_list stream.m3u8'
-        ' -segment_time 10 -force_key_frames  "expr: gte(t, n_forced * 0.5)"'
-        ' frame%d.ts'
-    )
+async def recode_video(filename, content_type):
+    if "image" in content_type:
+        cmd = (
+            f'ffmpeg -hide_banner -err_detect ignore_err  -r 1/5 -i "{filename}" '
+            ' -codec:v libx264 -vf "fps=25,format=yuv420p" '
+            ' -f segment -preset fast -segment_format mpegts '
+            ' -segment_list_type hls -segment_list stream.m3u8 '
+            ' -segment_time 10 '
+            ' frame%d.ts '
+        )
+    else:
+        cmd = (
+            f'ffmpeg -hide_banner -err_detect ignore_err -i "{filename}"'
+            ' -r 24 -codec:v libx264  -codec:a aac -ac 2 -ar 48k '
+            ' -f segment -preset fast -segment_format mpegts '
+            ' -segment_list_type hls -segment_list stream.m3u8'
+            ' -segment_time 10 -force_key_frames  "expr: gte(t, n_forced * 0.5)"'
+            ' frame%d.ts'
+        )
     os.chdir(filename.parent)
     logging.info(shlex.split(cmd))
     proc = await asyncio.create_subprocess_exec(*shlex.split(cmd))
@@ -437,7 +435,7 @@ async def videoupload(request: web.Request):
             "uploaded": 1,
             "url": streamurl
         }
-    asyncio.create_task(recode_video(url))
+    asyncio.create_task(recode_video(url, field.headers.get(aiohttp.hdrs.CONTENT_TYPE)))
     return web.json_response(dict(resp))
 
 
@@ -582,7 +580,7 @@ async def query_one(request):
 
 # ^-select one
 
-pkg_path = Path(__file__).parent 
+pkg_path = Path(__file__).parent
 static_dir_path = Path(__file__).parent /  Path('front/dist')
 
 
@@ -618,6 +616,7 @@ async def server_main(ready):
         return d
 
     db.row_factory = sqlite3.Row
+    logging.debug("%s", (pkg_path))
     queries = aiosql.from_path(pkg_path / "sql/", "aiosqlite")
 
     for query in queries.available_queries:
@@ -628,7 +627,47 @@ async def server_main(ready):
     app.queries = queries
     app.db = db
     app.router.add_static('/uploads/', Path.home() / 'fsline' / 'uploads')
+
+    hid = 1
+
+    hardware_code = code(serial())
+    hid = (await queries.hardware_serial(db, serial=hardware_code)) or hid
+    logging.debug("%s", (hid))
+
+    configs = await queries.peripheral_list(db, hid=hid)
+
+    app.peripheral = configs
+
     app.add_routes(routes)
+
+    for cfg in configs:
+        logging.debug("DEVICE CONFIGURATION %s", str(dict(cfg)))
+    try:
+        for dev in configs:
+
+            try:
+                mod = __import__(dev['driver'], fromlist=('web',) )
+                print('\n\n\n\n', mod)
+                await mod.web.setup(app, dev['options'])
+            except ImportError as e:
+                logging.error('ImportError %s', e)
+                logging.warning("Not supported: {}".format(dict(dev)))
+            except AttributeError as e:
+                logging.error('AttributeError %s', e)
+                logging.warning("Not supported: {}".format(dict(dev)))
+                
+    except Exception as e:
+        logging.error(traceback.format_exc())
+
+
+    logging.debug("%s", '\n'.join(list(map(str, app.router.routes()))))
+
+    logging.debug('\n\n\n\n')
+    
+    for resource in app.router.resources():
+        print(resource)
+
+    logging.debug('\n\n\n\n')
 
     runner = web.AppRunner(app)
     await runner.setup()

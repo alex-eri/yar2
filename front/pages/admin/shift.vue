@@ -35,7 +35,7 @@
           :key="i"
         >
         
-        <td>{{g.title}} {{g.option}} {{i}}</td>
+        <td>{{g.title}} {{g.option}}</td>
         <td>{{g.price}}</td>
         <td>× {{g.count}}</td>
 
@@ -46,10 +46,12 @@
           :key="i"
         >
 
-        <td>{{p.card}}</td>
+        <td>
+          <span v-if='p.type=="cash"'>Наличные</span>
+          <span v-if='p.type=="electronicaly"'>Электронно</span>
+        </td>
         <td>{{p.ammount}}</td>
-        <td></td>
-
+        <td>{{p.card}}</td>
         </tr>
 
 </tbody>

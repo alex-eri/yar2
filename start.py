@@ -4,7 +4,8 @@ import pyximport
 pyximport.install( language_level=3, inplace=True)
 import asyncio
 import fsline.kiosk
-#fsline.kiosk.main()
+
+fsline.kiosk.main()
 
 
 async def start(loop):
@@ -18,4 +19,4 @@ def main():
     loop.create_task(start(loop))
     loop.run_forever()
 
-main()
+#main()

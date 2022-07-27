@@ -30,7 +30,7 @@ setup(
     version="1." + datetime.now().strftime('%Y.%m.%d-%H%M'),
 
     install_requires=[
-          "aiohttp", "selenium", "aiosqlite", "aiosql", "pyjwt>=2.1.0"
+          "aiohttp", "selenium", "aiosqlite", "aiosql==3.3.1", "pyjwt>=2.1.0"
     ],
     packages=['fsline'],
     package_data={'fsline':package_data },

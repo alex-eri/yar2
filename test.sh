@@ -8,4 +8,4 @@ rm -rf ~/.pyxbld/
 rm -f ./fsline/kiosk.cp*.so
 rm -f ./fsline/kiosk.c
 
-python3 start.py --test --view --server $@
+python3.8 start.py --test --view --server $@

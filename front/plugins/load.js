@@ -1,12 +1,18 @@
-export default async function ( {store, route, $axios, $vuetify} ) {
+
+
+export default async function ( {store, route, $axios, $vuetify, app, redirect} ) {
+
+
+  window.devicePixelRatio = 2;
 
   try {
+
     const hid = route.query.hid || store.state.frame.frame.id
 
-    var devices = await $axios.$get('/api/peripheral/'+hid)
-    store.commit('peripheral/set',devices)
+    var devices = await $axios.$get("/api/peripherals", { params: { hid: hid } })
+    store.commit('peripheral/set', devices)
 
-    store.dispatch('shop/load')
+    store.dispatch('shop/load', app.router)
     var frame = await $axios.$get('/api/frame/'+hid)
 
     console.log('load')

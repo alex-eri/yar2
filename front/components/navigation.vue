@@ -14,10 +14,10 @@
         <v-btn @click="$router.go(1)"  text >
       <v-icon>mdi-arrow-right</v-icon>
     </v-btn>
-    <v-btn text/>
+    <v-btn text></v-btn>
     <v-btn @click="pageup" text> <v-icon>mdi-chevron-up</v-icon></v-btn>
     <v-btn @click="pagedown" text> <v-icon>mdi-chevron-down</v-icon></v-btn>
-    <v-btn text/>
+    <v-btn v-longpress="function() {$router.push({path:'/shop/menu'})}" text/>
 
    </v-container>
 

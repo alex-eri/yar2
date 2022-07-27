@@ -50,7 +50,7 @@
         "<all_urls>"
       ],
       "js": [
-        "script.js"
+        "script.js","settings.js"
       ],
       "run_at": "document_end",
       "all_frames": true

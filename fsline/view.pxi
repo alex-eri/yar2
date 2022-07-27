@@ -6,6 +6,9 @@ import aiohttp
 import sys
 """
 
+xrandr --output HDMI-1 --set underscan on --set "underscan vborder" 25 --set "underscan hborder" 40
+
+
 #chrome=google-chrome-stable
 chrome=chromium
 
@@ -26,7 +29,7 @@ import os
 from pathlib import Path
 import hashlib
 
-def serial(dev='/dev/sda'):
+def serial():
     try:
         return open('/sys/block/sda/device/wwid','r').read().split()[-1]
     except:
@@ -45,12 +48,29 @@ def serial(dev='/dev/sda'):
 def code(ser):
     return hashlib.sha224(b'0EoGrvw6QIUnjysp7Upkp2QA1m14'+ser.encode()).hexdigest()[:16]
 
+
+def keyonline(hardware_code):
+    
+
+
 def hardware_check(hardware_code, hardware_key):
-    if not hardware_key:
-        return
-    return  hashlib.sha224(b'GHFGOQHZGmRdmJRTts46zjuVwtcM'+bytes.fromhex(hardware_code)).hexdigest()[:16] == hardware_key
+
+    if len(hardware_key) == 16:
+        return  hashlib.sha224(b'GHFGOQHZGmRdmJRTts46zjuVwtcM'+bytes.fromhex(hardware_code)).hexdigest()[:16] == hardware_key
+    elif len(hardware_key) == 20:
+        #till = datetime.datetime.fromisoformat(till)
+        #tsb = ts.to_bytes(4, "big")
+        #print( tsb.hex() + hashlib.sha224( tsb + b'GH457rthwrn3256hgjuVwtcM'+bytes.fromhex(hwid)).hexdigest()[:16] )
+        tsh, hardware_keyh  = hardware_key[:4], hardware_key[4:]
+        tsb = bytes.fromhex(tsh)
+        till = int.from_bytes(tsb, 'big')
+        if till > time.time():
+            hashlib.sha224( tsb + b'GH457rthwrn3256hgjuVwtcM'+bytes.fromhex(hardware_code)).hexdigest()[:16] == hardware_keyh
+    else:
+        return hardware_check(hardware_code, keyonline(hardware_code) )
 
 async def view_main(ready):
+    await asyncio.sleep(5)
     def clear(driver):
         driver.delete_all_cookies()
         driver.get(HOME)
@@ -71,7 +91,7 @@ async def view_main(ready):
                 hid = await resp.json()
                 resp = await session.get(f'http://localhost:3001/api/hardware/{hid}')
                 conf = await resp.json()
-                print(conf)
+                logging.debug("Client config %s",(conf))
         except Exception as e:
             logging.critical(e)
             await asyncio.sleep(1)
@@ -102,23 +122,32 @@ async def view_main(ready):
             os.system(f'xrandr -o {monitor_rotation}')
 
         if hardware_check(hardware_code, conf.get('hwkey')):
-            HOME = f'http://localhost:3001/?hid={hid}'
+            HOME = f'http://localhost.eri.su:3001/?hid={hid}'
             TEST = ('--test' in sys.argv)
         else:
-            HOME = f'http://localhost:3001/license?hid={hid}'
+            HOME = f'http://localhost.eri.su:3001/license?hid={hid}'
             TEST = True
 
         args = []
+
         if not TEST:
-            args += "--start-fullscreen --disable-experimental-fullscreen-exit-ui --kiosk".split()
+            args += f"--kiosk --disable-experimental-fullscreen-exit-ui  --app={HOME}".split()
         args += "--disable-site-isolation-trials --disable-web-security --autoplay-policy=no-user-gesture-required".split()
 
         extensions = glob.glob(f'{pkg_path}/extensions/*')
         args += ["--load-extension=" + ','.join(extensions) ]
-        args += ["disable-infobars"]
+        args += ["--disable-infobars"]
+
+        if "--force-device-scale-factor=2" in sys.argv:
+            args += ["--force-device-scale-factor=2"]
+        elif "--force-device-scale-factor=3" in sys.argv:
+            args += ["--force-device-scale-factor=3"]
 
         #touch_id = touch_id or 2 # all pointers
-        #args += [f"--touch-devices={touch_id}"]
+        #if touch_id:
+        #    args += [f"--touch-devices={touch_id}", "--touch-events"]
+
+        logging.info(args)
 
         from selenium import webdriver
         op = webdriver.ChromeOptions()
@@ -132,9 +161,11 @@ async def view_main(ready):
         ]
 
         driver = await loop.run_in_executor(None,partial(webdriver.Chrome, options=op))
+
         while (True):
             try:
                 await loop.run_in_executor(None, driver.get, HOME)
+                driver.switch_to.window(driver.current_window_handle)
                 while True:
                     await asyncio.sleep(5)
                     url = driver.current_url

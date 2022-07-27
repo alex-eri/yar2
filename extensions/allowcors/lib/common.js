@@ -90,6 +90,12 @@ var core = {
             config.addon.map.headers.delete(info.requestId);
           }
         }
+        responseHeaders.forEach((e, index) => {
+        if (e.name.toLowerCase() == "set-cookie" ) {
+            e.value = e.value + ';SECURE;SAMESITE=None'
+            }
+        });
+        console.log(responseHeaders);
         /*  */
       	return {"responseHeaders": responseHeaders};
       }

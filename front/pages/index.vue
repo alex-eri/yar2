@@ -31,7 +31,7 @@ export default {
   fetch() {
     let frame = this.$store.state.frame.frame;
     if (frame.page_home) {
-      this.$router.replace({ name: "page", params: { page: frame.page_home } });
+      this.$router.push({ name: "page", params: { page: frame.page_home } });
     } else {
       this.nopage = true;
     }

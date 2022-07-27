@@ -181,7 +181,7 @@
                   ></v-select>
                   <v-select
                     v-model="simplepage.style.backgroundSize"
-                    :items="['auto', 'cover', 'contain', '50%', '100%', '200%']"
+                    :items="['auto', 'cover', 'contain', '50%', '100%', '100% 100%', 'auto 100%',  '200%']"
                     label="Заполнение"
                   ></v-select>
                   <v-select

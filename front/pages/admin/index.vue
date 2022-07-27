@@ -16,7 +16,7 @@
 
   asyncData( {redirect}) {
 
-redirect({ name: 'admin-pages' })
+    redirect({ name: 'admin-pages' })
 
       }
   }

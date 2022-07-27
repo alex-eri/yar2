@@ -27,13 +27,21 @@ create table if not exists frame (
 );
 
 -- name: create_tables_peripheral#
+
 create table if not EXISTS peripheral (
-	id INTEGER,
+    id INTEGER primary key,
+	hid INTEGER,
 	type text,
 	driver text,
-	options json,
-	FOREIGN KEY(id) REFERENCES hardware(id) ON DELETE CASCADE
+	options json DEFAULT '{}',
+	FOREIGN KEY(hid) REFERENCES hardware(id) ON DELETE CASCADE
 );
+
+-- INSERT into peripheral (id,type,driver,options) VALUES (1,'printer','atolkkt','{}');
+-- INSERT into peripheral (id,type,driver,options) VALUES (1,'printer','atolkkt','{}');
+-- INSERT into peripheral (id,type,driver,options) VALUES (1,'fiscal','atolkkt','{}');
+-- INSERT into peripheral (id,type,driver,options) VALUES (1,'acquiring','sb_pilot','{}');
+-- INSERT into peripheral (id,type,driver,options) VALUES (1,'cash','cashcode','{}');
 
 -- name: hardware_insert<!
 INSERT or IGNORE into hardware (serial) values (:serial);
@@ -54,5 +62,17 @@ insert or replace into hardware
   values (:id, :serial, :hwkey, :monitor_rotation,:touch_rotation,:touch_matrix, :touch_name);
 
 
--- name: peripheral_get
-select rowid, * from peripheral WHERE id=:id;
+-- name: peripheral_list
+select * from peripheral WHERE hid=:hid;
+
+-- name: peripheral_get^
+select * from peripheral WHERE id=:id;
+
+-- name: peripheral_remove
+DELETE FROM peripheral WHERE rowid = :id;
+
+-- name: peripheral_insert<!
+INSERT or ignore into peripheral(hid,type,driver,options) VALUES (:hid,:type,:driver,:settings);
+
+-- name: peripheral_update<!
+update peripheral set (hid,type,driver,options) = (:hid,:type,:driver,:settings) WHERE id=:id;

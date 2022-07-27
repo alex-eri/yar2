@@ -42,9 +42,10 @@ export default {
     { src: '~plugins/vuedraggable.js', ssr: false },
     { src: '~plugins/ckeditor.js', ssr: false },
     { src: '~plugins/vue-iframes.js', ssr: false },
-    {src: '~/plugins/vue-videojs7.js', mode: 'client'},
-    {src: '~/plugins/navigation.js', mode: 'client'},
-    {src: '~/plugins/load.js', mode: 'client'},
+    { src: '~/plugins/vue-videojs7.js', mode: 'client'},
+    { src: '~/plugins/navigation.js', mode: 'client'},
+    { src: '~/plugins/load.js', mode: 'client'},
+    { src: '~/plugins/vue-pinch-zoom.js',  mode: 'client'}
     //{ src: '~plugins/vue-image-upload.js', ssr: false },
   ],
 
@@ -74,6 +75,9 @@ export default {
 
   proxy: {
     '/api': {
+      target: 'http://127.0.0.1:3001',  // Go backend
+    },
+    '/atm': {
       target: 'http://127.0.0.1:3001',  // Go backend
     },
     '/uploads': {

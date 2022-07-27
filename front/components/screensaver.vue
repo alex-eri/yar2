@@ -64,7 +64,7 @@ export default {
   },
 
   destroyed() {
-    console.log("destroyed");
+    console.log("screensaver destroyed");
     this.setInterval(null);
   },
 

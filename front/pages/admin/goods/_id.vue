@@ -67,7 +67,7 @@
 
       <v-text-field
         v-model="good.price"
-        v-if="good.good_type != 'category'"
+        v-if="!(['1c','category','sbis'].includes(good.good_type))"
         label="Цена"
         type="number"
         step="0.01"
@@ -79,18 +79,18 @@
         multiple
         chips
         deletable-chips
-        v-if="good.good_type != 'category'"
+        v-if="!(['1c','category','sbis'].includes(good.good_type))"
       ></v-combobox>
 
       <v-checkbox
         v-model="good.options.required"
-        v-if="good.good_type != 'category'"
+        v-if="!(['1c','category','sbis'].includes(good.good_type))"
         label="Обязателен выбор модификатора"
       >
       </v-checkbox>
       <v-checkbox
         v-model="good.options.multiple"
-        v-if="good.good_type != 'category'"
+        v-if="!(['1c','category','sbis'].includes(good.good_type))"
         label="Множественный выбор модификатора"
       >
       </v-checkbox>
@@ -100,6 +100,7 @@
         deletable-chips
         multiple
         v-model="good.options.default"
+        v-if="!(['1c','category','sbis'].includes(good.good_type))"
         label="Модификаторы по умолчанию"
         :items="good.options.items"
         @change="defaultoptionchange"
@@ -113,6 +114,7 @@
         item-value="id"
         :items="allgoods"
         label="Товар в этой категории"
+        v-if="!(['1c','sbis'].includes(good.good_type))"
       ></v-select>
     </v-card>
   </v-form>
@@ -133,6 +135,7 @@ export default {
         { value: "weight", text: "Весовой" },
         { value: "piece", text: "Штучный" },
         { value: "service", text: "Услуга" },
+        { value: "sbis", text: "Интеграция СБИС" },
       ],
 
       page: {

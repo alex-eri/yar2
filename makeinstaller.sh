@@ -1,12 +1,14 @@
 #!/bin/bash
-python3.8 setup.py bdist_wheel
+#python3.8 setup.py bdist_wheel
 pushd wheels
 rm -f ./*
-python3.8 -m pip wheel touch_calibrator h11 cryptography pyopenssl urllib3
+python3.8 -m pip wheel touch_calibrator h11 cryptography pyopenssl urllib3 toml
+python3.8 -m pip wheel ../../atm/
 python3.8 -m pip wheel ..
+python3.8 -m pip wheel /home/eri/Projects/2022/pyshtrih
 popd
 rm -f services.tar.gz
-tar --group=root --owner=root czf services.tar.gz -C services .
+tar czf services.tar.gz -C services --group=root --owner=root  .
 rm -f installer.tar.gz
 tar czf installer.tar.gz ./installer.sh ./wheels ./services.tar.gz
 rm -f kiosk-installer.sfx

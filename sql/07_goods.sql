@@ -43,7 +43,7 @@ create table if not EXISTS reciept(
     payments JSON DEFAULT '[]',
     fiscal JSON DEFAULT '[]',
     debit NUNERIC DEFAULT 0,
-    credit NUNERIC DEFAULT 0,
+    credit NUNERIC DEFAULT 0
 );
 
 create table if not EXISTS warehouse_reg(
@@ -56,20 +56,22 @@ create table if not EXISTS warehouse_reg(
 
 
 create TRIGGER if not EXISTS warehouse_reg_insert AFTER INSERT on warehouse_reg BEGIN 
-    insert OR IGNORE into warehouse (good,stock) values ( :good, 0);
-    update warehouse set stock=stock+ :count where good= :good;
+    insert OR IGNORE into warehouse (good,stock) values ( NEW.good, 0);
+    update warehouse set stock=stock+NEW.count where good=NEW.good;
 end;
 
 
 -- name: checkout_upsert<!
 insert or replace into reciept (id, goods, debit) values ( :id, :goods, :debit) ;
 
+-- name: checkgood_upsert<!
+update reciept SET (goods, debit) = (:goods, :debit) WHERE id = :id ;
+
 -- name: payment_upsert<!
 update reciept SET (payments, credit) = (:payments, :credit) WHERE id = :id ;
 
 -- name: fiscal_upsert<!
-update reciept SET fiscal = :fiscal WHERE id = :id ;
-
+update reciept SET (fiscal) = (:fiscal) WHERE id = :id ;
 
 -- name: good_list
 select * from good INNER JOIN page on page.id = good.id;
@@ -124,8 +126,16 @@ INSERT OR IGNORE INTO good_good_category (good, category) VALUES (:good, :catego
 -- name: goodcategory_list
 select * from good_good_category 
 INNER JOIN good ON good_good_category.good = good.id 
-INNER JOIN page on page.id = good.id where category=:id and enabled=true;
+INNER JOIN page on page.id = good.id 
+where category=:id and enabled=true;
 
 
 -- name: shift_list
-select * from reciept;
+select * from reciept ORDER by created DESC limit 1000;
+
+
+
+-- name: saveoptions_upsert<!
+UPDATE good SET options=:options WHERE id=:id;
+
+

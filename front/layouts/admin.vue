@@ -8,12 +8,12 @@
     >
       <v-list dense>
         <v-list-item>
-            <v-list-item-avatar tile>
+          <v-list-item-avatar tile>
             <v-img src="/logo.svg" contain></v-img>
-            </v-list-item-avatar>
-            <v-list-item-content>
+          </v-list-item-avatar>
+          <v-list-item-content>
             <v-list-item-title class="text-h6"> FS:Line </v-list-item-title>
-            </v-list-item-content>
+          </v-list-item-content>
         </v-list-item>
 
         <v-list-item
@@ -55,13 +55,18 @@ export default {
           link: "/admin/pages",
         },
         { title: "Товары", icon: "mdi-cart", link: "/admin/goods" },
-        { title: "Окно", icon: "mdi-application", link: "/admin/frame" },
-        { title: "Киоск", icon: "mdi-monitor", link: "/admin/hardware" },
+        {
+          title: "Чеки",
+          icon: "mdi-script-text-outline",
+          link: "/admin/shift",
+        },
         {
           title: "Оборудование",
           icon: "mdi-cogs",
           link: "/admin/peripheral",
         },
+        { title: "Окно", icon: "mdi-application", link: "/admin/frame" },
+        { title: "Киоск", icon: "mdi-monitor", link: "/admin/hardware" },
         { title: "Пользователь", icon: "mdi-account", link: "/admin/account" },
         { title: "Выйти", icon: "mdi-logout", link: "/logout" },
       ],
